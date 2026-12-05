@@ -53,7 +53,7 @@ export class ArchiveConversionAdapter implements ConversionEngineAdapter {
 
     const src = request.sourceFormat.toUpperCase();
     const dst = request.outputFormat.toUpperCase();
-    const { gunzipSync, gzipSync, unzipSync, zipSync } = await import('fflate');
+    const { Gunzip, gzipSync, unzipSync, zipSync } = await import('fflate');
 
     onProgress(35, 'Extracting archive…');
     let entries: ArchiveEntry[] = [];
@@ -90,13 +90,26 @@ export class ArchiveConversionAdapter implements ConversionEngineAdapter {
     } else if (src === 'TAR') {
       entries = decodeTar(new Uint8Array(request.buffer), request.itemId);
     } else if (src === 'GZIP') {
-      const decompressed = gunzipSync(new Uint8Array(request.buffer));
-      if (decompressed.byteLength > MAX_ARCHIVE_DECOMPRESSED_BYTES) {
-        throw createEngineError(
-          'FILE_TOO_LARGE',
-          'GZIP stream exceeds 50 MB decompressed limit.',
-          request.itemId
-        );
+      const chunks: Uint8Array[] = [];
+      let totalBytes = 0;
+      const gunzip = new Gunzip((chunk) => {
+        totalBytes += chunk.byteLength;
+        if (totalBytes > MAX_ARCHIVE_DECOMPRESSED_BYTES) {
+          throw createEngineError(
+            'FILE_TOO_LARGE',
+            'GZIP stream exceeds 50 MB decompressed limit.',
+            request.itemId
+          );
+        }
+        chunks.push(chunk);
+      });
+      gunzip.push(new Uint8Array(request.buffer), true);
+
+      const decompressed = new Uint8Array(totalBytes);
+      let pos = 0;
+      for (const c of chunks) {
+        decompressed.set(c, pos);
+        pos += c.byteLength;
       }
       // Check if decompressed stream is a TAR archive (ustar magic at offset 257)
       const isTar =

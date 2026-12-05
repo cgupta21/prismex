@@ -18,12 +18,18 @@ export interface SchedulerCallbacks {
   onItemUpdate: (itemId: number, patch: Partial<QueueItem>) => void;
 }
 
+const HEAVYWEIGHT_ADAPTERS = new Set([
+  'mediabunny-webcodecs-video',
+  'web-audio-pcm-adapter',
+]);
+
 export class JobScheduler {
   private readonly limits: EngineLimits;
   private readonly adapters = new Map<string, ConversionEngineAdapter>();
   private readonly activeControllers = new Map<number, AbortController>();
   private readonly cancelledIds = new Set<number>();
   private readonly removedIds = new Set<number>();
+  private heavyweightActive = false;
 
   constructor(limits: EngineLimits = DEFAULT_ENGINE_LIMITS) {
     this.limits = limits;
@@ -144,6 +150,18 @@ export class JobScheduler {
     const controller = new AbortController();
     this.activeControllers.set(item.id, controller);
 
+    const isHeavyweight = HEAVYWEIGHT_ADAPTERS.has(adapter.id);
+    while (isHeavyweight && this.heavyweightActive) {
+      if (this.isStale(item.id, controller.signal)) {
+        this.activeControllers.delete(item.id);
+        return;
+      }
+      await new Promise((r) => setTimeout(r, 25));
+    }
+    if (isHeavyweight) {
+      this.heavyweightActive = true;
+    }
+
     callbacks.onItemUpdate(item.id, {
       status: 'processing',
       progress: 0,
@@ -202,6 +220,7 @@ export class JobScheduler {
         outputUrl,
         outputName: result.outputName,
         outputSize: result.outputBuffer.byteLength,
+        outputBuffer: result.outputBuffer,
         error: undefined,
       });
     } catch (err) {
@@ -217,6 +236,9 @@ export class JobScheduler {
         error,
       });
     } finally {
+      if (isHeavyweight) {
+        this.heavyweightActive = false;
+      }
       this.activeControllers.delete(item.id);
     }
   }

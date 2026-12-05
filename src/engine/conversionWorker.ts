@@ -3,10 +3,17 @@ import type {
   WorkerInboundMessage,
   WorkerOutboundMessage,
 } from '../types/conversion';
+import { ArchiveConversionAdapter } from './adapters/archive/archiveAdapter';
+import { StructuredDataAdapter } from './adapters/data/structuredDataAdapter';
+import { FontConversionAdapter } from './adapters/font/fontAdapter';
 import { createEngineError } from './errors';
 
 const adapters = new Map<string, ConversionEngineAdapter>();
 const activeControllers = new Map<number, AbortController>();
+
+registerWorkerAdapter(new ArchiveConversionAdapter());
+registerWorkerAdapter(new FontConversionAdapter());
+registerWorkerAdapter(new StructuredDataAdapter());
 
 export function registerWorkerAdapter(adapter: ConversionEngineAdapter): void {
   adapters.set(adapter.id, adapter);

@@ -92,6 +92,7 @@ export interface QueueItem {
   outputUrl?: string;
   outputName?: string;
   outputSize?: number;
+  outputBuffer?: ArrayBuffer;
   error?: ConversionError;
 }
 

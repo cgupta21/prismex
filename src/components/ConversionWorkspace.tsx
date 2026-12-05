@@ -16,6 +16,8 @@ interface ConversionWorkspaceProps {
   queue: QueueItem[];
   settings: ConversionSettingsType;
   progress: ConversionProgressType;
+  completedCount: number;
+  failedCount: number;
   onSelectCategory: (category: FileCategory) => void;
   onAddFiles: (files: FileList) => void;
   onFormatChange: (id: number, format: SupportedFormat) => void;
@@ -24,6 +26,8 @@ interface ConversionWorkspaceProps {
   onQualityChange: (quality: number) => void;
   onMetadataChange: (preserveMetadata: boolean) => void;
   onRunPreview: () => void;
+  onRetryFailed: () => void;
+  onDownloadZip: () => void;
 }
 
 export function ConversionWorkspace({
@@ -31,6 +35,8 @@ export function ConversionWorkspace({
   queue,
   settings,
   progress,
+  completedCount,
+  failedCount,
   onSelectCategory,
   onAddFiles,
   onFormatChange,
@@ -39,6 +45,8 @@ export function ConversionWorkspace({
   onQualityChange,
   onMetadataChange,
   onRunPreview,
+  onRetryFailed,
+  onDownloadZip,
 }: ConversionWorkspaceProps) {
   return (
     <section
@@ -84,7 +92,11 @@ export function ConversionWorkspace({
         <ConversionProgress
           progress={progress}
           hasFiles={queue.length > 0}
+          completedCount={completedCount}
+          failedCount={failedCount}
           onRunPreview={onRunPreview}
+          onRetryFailed={onRetryFailed}
+          onDownloadZip={onDownloadZip}
         />
       </div>
     </section>

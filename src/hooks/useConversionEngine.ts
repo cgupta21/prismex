@@ -9,7 +9,12 @@ import { registerFontAdapters } from '../engine/adapters/font';
 import { registerImageAdapters } from '../engine/adapters/image';
 import { registerSpreadsheetAdapters } from '../engine/adapters/spreadsheet';
 import { registerVideoAdapters } from '../engine/adapters/video';
-import { revokeDownloadUrl } from '../engine/downloadUtils';
+import { createBatchZip } from '../engine/batchZip';
+import {
+  createDownloadUrl,
+  revokeDownloadUrl,
+  triggerFileDownload,
+} from '../engine/downloadUtils';
 import { validateFileInput } from '../engine/fileValidator';
 import { DEFAULT_ENGINE_LIMITS } from '../engine/formatRegistry';
 import { JobScheduler } from '../engine/jobScheduler';
@@ -236,6 +241,60 @@ export function useConversionEngine() {
     });
   }, [queue, settings]);
 
+  const retryFailed = useCallback(async () => {
+    const failedItems = queue.filter(
+      (item) => !item.sample && item.status === 'failed'
+    );
+    if (failedItems.length === 0) return;
+
+    setQueue((prev) =>
+      prev.map((item) =>
+        item.status === 'failed'
+          ? { ...item, status: 'ready', progress: 0, error: undefined }
+          : item
+      )
+    );
+
+    setProgress({
+      percentage: 0,
+      status: 'running',
+      message: `Retrying ${failedItems.length} failed job(s)…`,
+    });
+
+    await schedulerRef.current?.runBatch(failedItems, settings, {
+      onItemUpdate: (itemId, patch) => {
+        setQueue((prev) =>
+          prev.map((item) =>
+            item.id === itemId ? { ...item, ...patch } : item
+          )
+        );
+      },
+    });
+  }, [queue, settings]);
+
+  const downloadBatchZip = useCallback(async () => {
+    try {
+      const zipBuffer = await createBatchZip(queue);
+      const url = createDownloadUrl(zipBuffer, 'application/zip');
+      triggerFileDownload(url, 'prismex-batch.zip');
+      setTimeout(() => revokeDownloadUrl(url), 5000);
+    } catch (err) {
+      setProgress({
+        percentage: 0,
+        status: 'error',
+        message:
+          err instanceof Error ? err.message : 'Failed to create batch ZIP.',
+      });
+    }
+  }, [queue]);
+
+  const completedCount = queue.filter(
+    (item) => !item.sample && item.status === 'completed'
+  ).length;
+  const failedCount = queue.filter(
+    (item) => !item.sample && item.status === 'failed'
+  ).length;
+
   const firstItem = queue[0];
   const prismInput = firstItem?.detectedFormat ?? CATEGORIES[activeCategory][0];
   const prismOutput = firstItem ? firstItem.out : CATEGORIES[activeCategory][1];
@@ -247,6 +306,8 @@ export function useConversionEngine() {
     progress,
     prismInput,
     prismOutput,
+    completedCount,
+    failedCount,
     selectCategory,
     addFiles,
     updateItemFormat,
@@ -255,5 +316,7 @@ export function useConversionEngine() {
     updateQuality,
     updatePreserveMetadata,
     runConversion,
+    retryFailed,
+    downloadBatchZip,
   };
 }

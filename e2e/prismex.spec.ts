@@ -39,25 +39,21 @@ test.describe('PRISMEX E2E Verification', () => {
     await expect(page.locator('#status')).toContainText('rejected');
   });
 
-  test('switches themes and has no horizontal overflow on desktop and mobile', async ({
+  test('switches themes and has no horizontal overflow across 320, 375, 768, 1024, and 1440px', async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
 
-    const desktopOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth
-    );
-    expect(desktopOverflow).toBe(false);
+    for (const width of [1440, 1024, 768, 375, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth
+      );
+      expect(overflow).toBe(false);
+    }
 
     await page.click('#theme');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-
-    await page.setViewportSize({ width: 375, height: 812 });
-    const mobileOverflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > window.innerWidth
-    );
-    expect(mobileOverflow).toBe(false);
   });
 
   test('converts JSON to CSV and verifies downloaded content', async ({
@@ -200,5 +196,72 @@ test.describe('PRISMEX E2E Verification', () => {
 
     const downloadLink = page.locator('#queue a[download]');
     await expect(downloadLink).toBeVisible({ timeout: 10_000 });
+  });
+
+  test('converts multiple files in batch and downloads batch ZIP', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Data' }).click();
+
+    await page.setInputFiles('#file-input', [
+      {
+        name: 'one.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from('[{"a":"1"}]', 'utf-8'),
+      },
+      {
+        name: 'two.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from('[{"b":"2"}]', 'utf-8'),
+      },
+    ]);
+
+    const selects = page.locator('#queue select');
+    await selects.nth(0).selectOption('CSV');
+    await selects.nth(1).selectOption('CSV');
+    await page.click('#convert');
+
+    const zipBtn = page.locator('#download-zip');
+    await expect(zipBtn).toBeVisible({ timeout: 10_000 });
+
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      zipBtn.click(),
+    ]);
+    expect(download.suggestedFilename()).toBe('prismex-batch.zip');
+  });
+
+  test('registers service worker, reloads offline, and converts JSON to CSV offline', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/');
+    await page.evaluate(async () => {
+      if ('serviceWorker' in navigator) {
+        await navigator.serviceWorker.ready;
+      }
+    });
+    // Reload once online so active SW caches JS/CSS bundle chunks
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.locator('#workspace-title')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Data' }).click();
+    await page.setInputFiles('#file-input', {
+      name: 'offline.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('[{"k":"v"}]', 'utf-8'),
+    });
+    await page.locator('#queue select').selectOption('CSV');
+    await page.click('#convert');
+
+    await expect(page.locator('#queue a[download]')).toBeVisible({
+      timeout: 10_000,
+    });
+    await context.setOffline(false);
   });
 });

@@ -131,6 +131,14 @@ export async function woffToSfnt(
   const numTables = view.getUint16(12, false);
   const totalSfntSize = view.getUint32(16, false);
 
+  if (numTables === 0 || numTables > 128) {
+    throw createEngineError(
+      'VALIDATION_FAILED',
+      'Invalid WOFF table count.',
+      itemId
+    );
+  }
+
   if (totalSfntSize > MAX_SFNT_SIZE_BYTES) {
     throw createEngineError(
       'FILE_TOO_LARGE',

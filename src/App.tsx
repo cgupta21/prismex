@@ -15,6 +15,8 @@ export function App() {
     progress,
     prismInput,
     prismOutput,
+    completedCount,
+    failedCount,
     selectCategory,
     addFiles,
     updateItemFormat,
@@ -23,6 +25,8 @@ export function App() {
     updateQuality,
     updatePreserveMetadata,
     runConversion,
+    retryFailed,
+    downloadBatchZip,
   } = useConversionEngine();
 
   return (
@@ -35,6 +39,8 @@ export function App() {
           queue={queue}
           settings={settings}
           progress={progress}
+          completedCount={completedCount}
+          failedCount={failedCount}
           onSelectCategory={selectCategory}
           onAddFiles={(files) => {
             void addFiles(files);
@@ -46,6 +52,12 @@ export function App() {
           onMetadataChange={updatePreserveMetadata}
           onRunPreview={() => {
             void runConversion();
+          }}
+          onRetryFailed={() => {
+            void retryFailed();
+          }}
+          onDownloadZip={() => {
+            void downloadBatchZip();
           }}
         />
         <Features />
