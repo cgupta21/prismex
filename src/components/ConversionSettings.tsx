@@ -35,7 +35,7 @@ export function ConversionSettings({
           {settings.quality}%
         </output>
       </label>
-      <label>
+      <label hidden>
         <input
           id="metadata"
           type="checkbox"

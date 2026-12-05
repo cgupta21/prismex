@@ -53,7 +53,7 @@ export function FileDropzone({
       </svg>
       <h3>Drop your files here</h3>
       <p id="drop-description">
-        Select {activeCategory.toLowerCase()} to preview conversion
+        Select {activeCategory.toLowerCase()} to convert locally
       </p>
       <div className="drop-actions">
         <button
@@ -64,15 +64,16 @@ export function FileDropzone({
         >
           Choose files
         </button>
-        <button
-          id="clear"
-          className="secondary"
-          type="button"
-          disabled={!hasFiles}
-          onClick={onClearQueue}
-        >
-          Clear queue
-        </button>
+        {hasFiles && (
+          <button
+            id="clear"
+            className="secondary"
+            type="button"
+            onClick={onClearQueue}
+          >
+            Clear queue
+          </button>
+        )}
       </div>
       <input
         ref={inputRef}

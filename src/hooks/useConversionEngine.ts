@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CATEGORIES, INITIAL_SAMPLE_QUEUE } from '../data/formats';
+import { CATEGORIES } from '../data/formats';
 import { registerArchiveAdapters } from '../engine/adapters/archive';
 import { registerAudioAdapters } from '../engine/adapters/audio';
 import { registerDataAdapters } from '../engine/adapters/data';
@@ -29,7 +29,7 @@ import { getOutputOptions, sizeOf } from '../utils/file';
 
 export function useConversionEngine() {
   const [activeCategory, setActiveCategory] = useState<FileCategory>('Images');
-  const [queue, setQueue] = useState<QueueItem[]>(INITIAL_SAMPLE_QUEUE);
+  const [queue, setQueue] = useState<QueueItem[]>([]);
   const [settings, setSettings] = useState<ConversionSettings>({
     quality: 90,
     preserveMetadata: false,
@@ -37,7 +37,7 @@ export function useConversionEngine() {
   const [progress, setProgress] = useState<ConversionProgress>({
     percentage: 0,
     status: 'idle',
-    message: 'Sample files · Select local files to validate',
+    message: 'Ready · Choose local files to convert',
   });
 
   const nextIdRef = useRef(3);
@@ -134,9 +134,7 @@ export function useConversionEngine() {
       }
 
       if (accepted.length > 0) {
-        setQueue((prev) =>
-          prev.filter((item) => !item.sample).concat(accepted)
-        );
+        setQueue((prev) => prev.concat(accepted));
       }
 
       setProgress({
@@ -153,11 +151,21 @@ export function useConversionEngine() {
 
   const updateItemFormat = useCallback((id: number, out: SupportedFormat) => {
     setQueue((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? { ...item, out, status: 'ready', error: undefined }
-          : item
-      )
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        revokeDownloadUrl(item.outputUrl);
+        return {
+          ...item,
+          out,
+          status: 'ready',
+          progress: 0,
+          outputUrl: undefined,
+          outputName: undefined,
+          outputSize: undefined,
+          outputBuffer: undefined,
+          error: undefined,
+        };
+      })
     );
     setProgress({
       percentage: 0,
@@ -186,6 +194,21 @@ export function useConversionEngine() {
 
   const updateQuality = useCallback((quality: number) => {
     setSettings((prev) => ({ ...prev, quality }));
+    setQueue((prev) =>
+      prev.map((item) => {
+        revokeDownloadUrl(item.outputUrl);
+        return {
+          ...item,
+          status: 'ready',
+          progress: 0,
+          outputUrl: undefined,
+          outputName: undefined,
+          outputSize: undefined,
+          outputBuffer: undefined,
+          error: undefined,
+        };
+      })
+    );
   }, []);
 
   const updatePreserveMetadata = useCallback((preserveMetadata: boolean) => {
@@ -193,13 +216,11 @@ export function useConversionEngine() {
   }, []);
 
   const runConversion = useCallback(async () => {
-    const runnable = queue.filter((item) => !item.sample);
-    if (runnable.length === 0) {
+    if (queue.length === 0) {
       setProgress({
         percentage: 0,
         status: 'error',
-        message:
-          'Sample items cannot be converted. Choose local files to run the engine.',
+        message: 'Choose local files to start conversion.',
       });
       return;
     }
@@ -210,7 +231,7 @@ export function useConversionEngine() {
       message: 'Running conversion engine…',
     });
 
-    await schedulerRef.current?.runBatch(runnable, settings, {
+    await schedulerRef.current?.runBatch(queue, settings, {
       onItemUpdate: (itemId, patch) => {
         setQueue((prev) =>
           prev.map((item) =>

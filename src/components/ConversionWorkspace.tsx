@@ -58,7 +58,7 @@ export function ConversionWorkspace({
         <h2 id="workspace-title">Conversion workspace</h2>
         <span className="status">
           <i className="dot" aria-hidden="true" />
-          UI preview
+          Local engine
         </span>
       </div>
 

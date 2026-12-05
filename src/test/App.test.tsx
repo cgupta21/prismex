@@ -8,21 +8,28 @@ describe('PRISMEX App', () => {
     document.documentElement.dataset.theme = 'dark';
   });
 
-  it('renders core sections and initial sample queue', () => {
+  it('renders core sections with an empty initial queue', () => {
     render(<App />);
     expect(screen.getByText(/Change format\./i)).toBeInTheDocument();
     expect(screen.getByText('Conversion workspace')).toBeInTheDocument();
-    expect(screen.getByText('landscape.png')).toBeInTheDocument();
-    expect(screen.getByText('product-photo.jpg')).toBeInTheDocument();
-    expect(screen.getByText('2 FILES IN QUEUE')).toBeInTheDocument();
+    expect(screen.getByText('0 FILES IN QUEUE')).toBeInTheDocument();
+    expect(
+      screen.getByText('No files selected. Choose files to build your queue.')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Convert files →' })
+    ).toBeDisabled();
+    expect(
+      screen.queryByRole('button', { name: 'Clear queue' })
+    ).not.toBeInTheDocument();
   });
 
-  it('switches categories and clears sample queue', () => {
+  it('switches categories without populating sample files', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Documents' }));
     expect(screen.getByText('0 FILES IN QUEUE')).toBeInTheDocument();
     expect(
-      screen.getByText('Select documents to preview conversion')
+      screen.getByText('Select documents to convert locally')
     ).toBeInTheDocument();
   });
 
@@ -43,14 +50,5 @@ describe('PRISMEX App', () => {
     const gravipress = screen.getByRole('link', { name: /Gravipress/i });
     expect(gravipress).toHaveAttribute('href', 'https://gravipress.pages.dev/');
     expect(screen.getByText(/Current app/i)).toBeInTheDocument();
-  });
-
-  it('removes an individual file from the queue', () => {
-    render(<App />);
-    fireEvent.click(
-      screen.getByRole('button', { name: 'Remove landscape.png' })
-    );
-    expect(screen.queryByText('landscape.png')).not.toBeInTheDocument();
-    expect(screen.getByText('1 FILE IN QUEUE')).toBeInTheDocument();
   });
 });

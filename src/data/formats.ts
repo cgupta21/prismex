@@ -1,8 +1,4 @@
-import type {
-  FileCategory,
-  QueueItem,
-  SupportedFormat,
-} from '../types/conversion';
+import type { FileCategory, SupportedFormat } from '../types/conversion';
 
 export const GRAVIPRESS_URL = 'https://gravipress.pages.dev/';
 
@@ -29,29 +25,6 @@ export const FORMAT_ALIASES: Record<string, SupportedFormat> = {
 };
 
 export const QUALITY_CATEGORIES: FileCategory[] = ['Images', 'Audio', 'Video'];
-
-export const INITIAL_SAMPLE_QUEUE: QueueItem[] = [
-  {
-    id: 1,
-    name: 'landscape.png',
-    size: '2.4 MB',
-    out: 'WEBP',
-    sample: true,
-    status: 'ready',
-    progress: 0,
-    detectedFormat: 'PNG',
-  },
-  {
-    id: 2,
-    name: 'product-photo.jpg',
-    size: '1.8 MB',
-    out: 'WEBP',
-    sample: true,
-    status: 'ready',
-    progress: 0,
-    detectedFormat: 'JPG',
-  },
-];
 
 export const INFO_CONTENT: Record<
   'privacy' | 'about',
