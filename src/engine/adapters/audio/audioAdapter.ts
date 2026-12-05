@@ -34,7 +34,7 @@ function qualityToBitrate(quality: number): 128 | 192 | 256 | 320 {
   return 128;
 }
 
-async function encodeWithWasm(
+export async function encodeWithWasm(
   dst: 'MP3' | 'OGG',
   channels: Float32Array[],
   sampleRate: number,

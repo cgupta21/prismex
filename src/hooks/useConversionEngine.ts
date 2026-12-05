@@ -6,6 +6,7 @@ import { registerDocumentAdapters } from '../engine/adapters/document';
 import { registerEbookAdapters } from '../engine/adapters/ebook';
 import { registerImageAdapters } from '../engine/adapters/image';
 import { registerSpreadsheetAdapters } from '../engine/adapters/spreadsheet';
+import { registerVideoAdapters } from '../engine/adapters/video';
 import { revokeDownloadUrl } from '../engine/downloadUtils';
 import { validateFileInput } from '../engine/fileValidator';
 import { DEFAULT_ENGINE_LIMITS } from '../engine/formatRegistry';
@@ -42,6 +43,7 @@ export function useConversionEngine() {
     registerDocumentAdapters(scheduler);
     registerEbookAdapters(scheduler);
     registerAudioAdapters(scheduler);
+    registerVideoAdapters(scheduler);
     schedulerRef.current = scheduler;
   }
 
