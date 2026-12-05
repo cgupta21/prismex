@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CATEGORIES, INITIAL_SAMPLE_QUEUE } from '../data/formats';
+import { registerDataAdapters } from '../engine/adapters/data';
 import { registerImageAdapters } from '../engine/adapters/image';
+import { registerSpreadsheetAdapters } from '../engine/adapters/spreadsheet';
 import { revokeDownloadUrl } from '../engine/downloadUtils';
 import { validateFileInput } from '../engine/fileValidator';
 import { DEFAULT_ENGINE_LIMITS } from '../engine/formatRegistry';
@@ -32,6 +34,8 @@ export function useConversionEngine() {
   if (!schedulerRef.current) {
     const scheduler = new JobScheduler(DEFAULT_ENGINE_LIMITS);
     registerImageAdapters(scheduler);
+    registerDataAdapters(scheduler);
+    registerSpreadsheetAdapters(scheduler);
     schedulerRef.current = scheduler;
   }
 

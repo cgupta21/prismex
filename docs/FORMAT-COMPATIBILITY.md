@@ -1,21 +1,22 @@
 # PRISMEX Format Compatibility
 
-## Implemented Conversions (Phase 03B)
+## Implemented Conversions
 
-| Input Format                                                  | Output Formats           | Adapter               | Notes                                                                                                                                                                               |
-| ------------------------------------------------------------- | ------------------------ | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PNG, JPG, WEBP, AVIF, BMP, ICO, GIF (static), SVG (sanitized) | PNG, JPG, WEBP, BMP, ICO | `native-canvas-image` | Pure-TS 32-bit BGRA BMP encoder & PNG-in-ICO container codec; multi-resolution ICOs and animated GIF/WebP are rejected with clear errors; JPEG fills `#FFFFFF`; max 8192px / 32 MP. |
+| Category     | Input Formats                                                 | Output Formats                  | Adapter                   | Notes                                                                                                                                                           |
+| ------------ | ------------------------------------------------------------- | ------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Images       | PNG, JPG, WEBP, AVIF, BMP, ICO, GIF (static), SVG (sanitized) | PNG, JPG, WEBP, BMP, ICO        | `native-canvas-image`     | Pure-TS BMP & ICO codecs; animated GIF/WebP & multi-res ICO rejected; max 8192px / 32 MP.                                                                       |
+| Data         | JSON, CSV, TSV, XML, YAML, TOML                               | JSON, CSV, TSV, XML, YAML, TOML | `structured-data-adapter` | Prototype pollution, XXE/DTD, unsafe YAML tags/aliases, and CSV formula injection blocked (negative numbers preserved); max 50,000 rows / 32 nesting depth.     |
+| Spreadsheets | XLSX, CSV, TSV, JSON                                          | XLSX, CSV, TSV, JSON            | `ooxml-xlsx-adapter`      | Lazy-loaded `fflate` (MIT, 6.15 kB gzip); 50 MB decompressed ZIP-bomb limit; multi-sheet XLSX rejected for single-sheet export; formulas/macros never executed. |
 
 ## Deferred / Planned Formats
 
-| Category     | Formats                                      | Status                                                      |
-| ------------ | -------------------------------------------- | ----------------------------------------------------------- |
-| Images       | AVIF (encode), TIFF, GIF (encode), HEIC/HEIF | Planned (deferred to avoid heavy WASM bundles in Phase 03B) |
-| Documents    | TXT, MD, HTML, PDF, DOCX, RTF                | Planned                                                     |
-| Spreadsheets | XLSX, ODS, CSV, TSV                          | Planned                                                     |
-| Data         | CSV, JSON, XML, YAML, TSV, TOML              | Planned                                                     |
-| Audio        | WAV, MP3, FLAC, OGG, M4A, AAC                | Planned                                                     |
-| Video        | MOV, MP4, WEBM, MKV, AVI                     | Planned                                                     |
-| Archives     | TAR, ZIP, GZIP, 7Z                           | Planned                                                     |
-| Fonts        | TTF, OTF, WOFF, WOFF2                        | Planned                                                     |
-| Ebooks       | EPUB, MOBI                                   | Planned                                                     |
+| Category     | Formats                                      | Status  |
+| ------------ | -------------------------------------------- | ------- |
+| Images       | AVIF (encode), TIFF, GIF (encode), HEIC/HEIF | Planned |
+| Spreadsheets | XLS, ODS                                     | Planned |
+| Documents    | TXT, MD, HTML, PDF, DOCX, RTF                | Planned |
+| Audio        | WAV, MP3, FLAC, OGG, M4A, AAC                | Planned |
+| Video        | MOV, MP4, WEBM, MKV, AVI                     | Planned |
+| Archives     | TAR, ZIP, GZIP, 7Z                           | Planned |
+| Fonts        | TTF, OTF, WOFF, WOFF2                        | Planned |
+| Ebooks       | EPUB, MOBI                                   | Planned |

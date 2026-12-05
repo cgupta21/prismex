@@ -59,4 +59,40 @@ test.describe('PRISMEX E2E Verification', () => {
     );
     expect(mobileOverflow).toBe(false);
   });
+
+  test('converts JSON to CSV and verifies downloaded content', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Data' }).click();
+
+    const jsonContent = JSON.stringify([
+      { id: '00123', name: 'José', score: '-42' },
+    ]);
+    await page.setInputFiles('#file-input', {
+      name: 'records.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(jsonContent, 'utf-8'),
+    });
+
+    await expect(page.locator('#queue')).toContainText('records.json');
+    await page.locator('#queue select').selectOption('CSV');
+    await page.click('#convert');
+
+    const downloadLink = page.locator('#queue a[download]');
+    await expect(downloadLink).toBeVisible({ timeout: 10_000 });
+
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      downloadLink.click(),
+    ]);
+    const stream = await download.createReadStream();
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) {
+      chunks.push(Buffer.from(chunk));
+    }
+    const downloadedCsv = Buffer.concat(chunks).toString('utf-8');
+    expect(downloadedCsv).toContain('id,name,score');
+    expect(downloadedCsv).toContain('00123,José,-42');
+  });
 });
