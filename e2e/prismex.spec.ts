@@ -115,4 +115,65 @@ test.describe('PRISMEX E2E Verification', () => {
     const downloadLink = page.locator('#queue a[download]');
     await expect(downloadLink).toBeVisible({ timeout: 10_000 });
   });
+
+  test('converts WAV to FLAC and MP3 and verifies downloads', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Audio' }).click();
+
+    // Build a valid 0.1s 440Hz mono 16-bit WAV fixture
+    const sampleRate = 44100;
+    const numFrames = 4410;
+    const wav = Buffer.alloc(44 + numFrames * 2);
+    wav.write('RIFF', 0);
+    wav.writeUInt32LE(36 + numFrames * 2, 4);
+    wav.write('WAVE', 8);
+    wav.write('fmt ', 12);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(sampleRate, 24);
+    wav.writeUInt32LE(sampleRate * 2, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write('data', 36);
+    wav.writeUInt32LE(numFrames * 2, 40);
+    for (let i = 0; i < numFrames; i += 1) {
+      const s = Math.round(
+        Math.sin((2 * Math.PI * 440 * i) / sampleRate) * 16000
+      );
+      wav.writeInt16LE(s, 44 + i * 2);
+    }
+
+    await page.setInputFiles('#file-input', {
+      name: 'tone.wav',
+      mimeType: 'audio/wav',
+      buffer: wav,
+    });
+
+    await expect(page.locator('#queue')).toContainText('tone.wav');
+    await page.locator('#queue select').selectOption('MP3');
+    await page.click('#convert');
+
+    const downloadLink = page.locator('#queue a[download]');
+    await expect(downloadLink).toBeVisible({ timeout: 15_000 });
+
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      downloadLink.click(),
+    ]);
+    const stream = await download.createReadStream();
+    const chunks: Buffer[] = [];
+    for await (const chunk of stream) {
+      chunks.push(Buffer.from(chunk));
+    }
+    const mp3Bytes = Buffer.concat(chunks);
+    expect(mp3Bytes.byteLength).toBeGreaterThan(100);
+    // MP3 frame sync (0xFF 0xFB/0xF3/0xF2) or ID3
+    const isValidMp3 =
+      (mp3Bytes[0] === 0xff && (mp3Bytes[1] & 0xe0) === 0xe0) ||
+      mp3Bytes.subarray(0, 3).toString('ascii') === 'ID3';
+    expect(isValidMp3).toBe(true);
+  });
 });

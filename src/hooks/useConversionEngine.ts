@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CATEGORIES, INITIAL_SAMPLE_QUEUE } from '../data/formats';
+import { registerAudioAdapters } from '../engine/adapters/audio';
 import { registerDataAdapters } from '../engine/adapters/data';
 import { registerDocumentAdapters } from '../engine/adapters/document';
 import { registerEbookAdapters } from '../engine/adapters/ebook';
@@ -40,6 +41,7 @@ export function useConversionEngine() {
     registerSpreadsheetAdapters(scheduler);
     registerDocumentAdapters(scheduler);
     registerEbookAdapters(scheduler);
+    registerAudioAdapters(scheduler);
     schedulerRef.current = scheduler;
   }
 
