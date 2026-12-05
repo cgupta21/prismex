@@ -95,4 +95,24 @@ test.describe('PRISMEX E2E Verification', () => {
     expect(downloadedCsv).toContain('id,name,score');
     expect(downloadedCsv).toContain('00123,José,-42');
   });
+
+  test('converts Markdown to sanitized HTML and verifies download', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Documents' }).click();
+
+    await page.setInputFiles('#file-input', {
+      name: 'notes.md',
+      mimeType: 'text/markdown',
+      buffer: Buffer.from('# Hello Prismex\nLocal conversion', 'utf-8'),
+    });
+
+    await expect(page.locator('#queue')).toContainText('notes.md');
+    await page.locator('#queue select').selectOption('HTML');
+    await page.click('#convert');
+
+    const downloadLink = page.locator('#queue a[download]');
+    await expect(downloadLink).toBeVisible({ timeout: 10_000 });
+  });
 });

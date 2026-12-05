@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CATEGORIES, INITIAL_SAMPLE_QUEUE } from '../data/formats';
 import { registerDataAdapters } from '../engine/adapters/data';
+import { registerDocumentAdapters } from '../engine/adapters/document';
+import { registerEbookAdapters } from '../engine/adapters/ebook';
 import { registerImageAdapters } from '../engine/adapters/image';
 import { registerSpreadsheetAdapters } from '../engine/adapters/spreadsheet';
 import { revokeDownloadUrl } from '../engine/downloadUtils';
@@ -36,6 +38,8 @@ export function useConversionEngine() {
     registerImageAdapters(scheduler);
     registerDataAdapters(scheduler);
     registerSpreadsheetAdapters(scheduler);
+    registerDocumentAdapters(scheduler);
+    registerEbookAdapters(scheduler);
     schedulerRef.current = scheduler;
   }
 

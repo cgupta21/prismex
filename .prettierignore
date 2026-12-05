@@ -1,6 +1,7 @@
 dist
 node_modules
 coverage
+test-results
 public
 icons
 logos
