@@ -1,16 +1,22 @@
 # PRISMEX Development Roadmap
 
 ## Phase 01 — Production Frontend Foundation (Complete)
-- Migrate approved static UI to React, TypeScript, and Vite.
-- Configure strict TypeScript, ESLint, Prettier, and Vitest.
-- Preserve Carbon Black dark theme, light theme, layout, and Prismatic Transmutation animation.
-- Define typed interfaces for future conversion engine adapters.
 
-## Phase 02 — Image & Document Conversion Engines (Planned)
-- Implement browser-based image conversion (Canvas / WebAssembly codecs).
+- Migrated approved UI to React, TypeScript, and Vite.
+- Configured strict TypeScript, ESLint, Prettier, and Vitest.
+- Preserved Carbon Black dark theme, light theme, layout, and Prismatic Transmutation animation.
+
+## Phase 02 — Conversion Engine Foundation (Complete)
+
+- Implemented `src/engine/` with format registry, compatibility matrix, magic-byte signature detection, file/output validation, safe filename generation, Web Worker protocol, and bounded-concurrency `JobScheduler`.
+
+## Phase 03 — Image Conversion Engine (Complete)
+
+- Implemented `CanvasImageAdapter` (`src/engine/adapters/image/canvasImageAdapter.ts`) for PNG, JPG, WEBP, BMP, GIF, and sanitized SVG → PNG, JPG, WEBP.
+- Enforced 8192px / 32 MP decoded-pixel limits, `ImageBitmap.close()` cleanup, and `#FFFFFF` background fill for JPEG.
+- Integrated converted file size and download links into `FileQueueItem`.
+
+## Phase 04 — Document, Data & Extended Codec Adapters (Planned)
+
 - Implement client-side document/data format conversions (CSV/JSON/YAML/Markdown/HTML).
-- Wire `ConversionEngineAdapter` to `useConversion` hook with real progress and file downloads.
-
-## Phase 03 — Media, Archives & PWA Enhancements (Planned)
-- Evaluate WebAssembly / WebCodecs support for Audio, Video, and Archives.
-- Add offline-ready service worker caching and batch ZIP download.
+- Evaluate lightweight WASM codecs for AVIF, TIFF, ICO, Audio, Video, and Archives.

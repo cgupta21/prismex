@@ -3,7 +3,7 @@ import type {
   QueueItem,
   SupportedFormat,
 } from '../types/conversion';
-import { extOf, getOutputOptions } from '../utils/file';
+import { extOf, getOutputOptions, sizeOf } from '../utils/file';
 import { FormatSelector } from './FormatSelector';
 
 interface FileQueueItemProps {
@@ -21,13 +21,37 @@ export function FileQueueItem({
 }: FileQueueItemProps) {
   const options = getOutputOptions(activeCategory, item.name);
 
+  const statusLabel = item.sample
+    ? 'Sample'
+    : item.status === 'failed' && item.error
+      ? item.error.message
+      : item.status === 'completed'
+        ? `Converted (${sizeOf(item.outputSize ?? 0)})`
+        : item.status === 'processing'
+          ? `Processing ${item.progress}%`
+          : 'Ready';
+
   return (
     <div className="file">
-      <span className="extension">{extOf(item.name)}</span>
+      <span className="extension">
+        {item.detectedFormat ?? extOf(item.name)}
+      </span>
       <div className="filename">
         <b title={item.name}>{item.name}</b>
         <small>
-          {item.size} · {item.sample ? 'Sample' : 'Ready for preview'}
+          {item.size} · {statusLabel}
+          {item.status === 'completed' && item.outputUrl && (
+            <>
+              {' · '}
+              <a
+                href={item.outputUrl}
+                download={item.outputName}
+                style={{ color: 'var(--heading-accent)', fontWeight: 700 }}
+              >
+                Download
+              </a>
+            </>
+          )}
         </small>
       </div>
       <span className="arrow" aria-hidden="true">

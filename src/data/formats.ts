@@ -9,11 +9,13 @@ export const GRAVIPRESS_URL = 'https://gravipress.pages.dev/';
 export const CATEGORIES: Record<FileCategory, SupportedFormat[]> = {
   Images: ['PNG', 'JPG', 'WEBP', 'AVIF', 'BMP', 'ICO', 'TIFF', 'GIF', 'SVG'],
   Documents: ['TXT', 'MD', 'HTML', 'PDF', 'DOCX', 'RTF'],
-  Data: ['CSV', 'JSON', 'XML', 'YAML', 'TSV', 'XLSX', 'ODS', 'TOML'],
+  Spreadsheets: ['XLSX', 'ODS', 'CSV', 'TSV'],
+  Data: ['CSV', 'JSON', 'XML', 'YAML', 'TSV', 'TOML'],
   Audio: ['WAV', 'MP3', 'FLAC', 'OGG', 'M4A', 'AAC'],
   Video: ['MOV', 'MP4', 'WEBM', 'MKV', 'AVI'],
   Archives: ['TAR', 'ZIP', 'GZIP', '7Z'],
   Fonts: ['TTF', 'OTF', 'WOFF', 'WOFF2'],
+  Ebooks: ['EPUB', 'MOBI'],
 };
 
 export const CATEGORY_LIST = Object.keys(CATEGORIES) as FileCategory[];
@@ -35,6 +37,9 @@ export const INITIAL_SAMPLE_QUEUE: QueueItem[] = [
     size: '2.4 MB',
     out: 'WEBP',
     sample: true,
+    status: 'ready',
+    progress: 0,
+    detectedFormat: 'PNG',
   },
   {
     id: 2,
@@ -42,6 +47,9 @@ export const INITIAL_SAMPLE_QUEUE: QueueItem[] = [
     size: '1.8 MB',
     out: 'WEBP',
     sample: true,
+    status: 'ready',
+    progress: 0,
+    detectedFormat: 'JPG',
   },
 ];
 
@@ -52,15 +60,15 @@ export const INFO_CONTENT: Record<
   privacy: {
     title: 'Privacy',
     copy:
-      'This UI preview does not upload selected files or send analytics. ' +
-      'The conversion engine is not implemented. Theme preference is stored ' +
+      'All file validation and conversion runs locally in your browser. ' +
+      'No files are uploaded to external servers. Theme preference is stored ' +
       'locally.',
   },
   about: {
     title: 'About PRISMEX',
     copy:
-      'PRISMEX is a proposed local file converter in the Gravipress tools ' +
-      'ecosystem. This frontend is a design starter, not a working file ' +
-      'converter.',
+      'PRISMEX is a local-first file converter in the Gravipress tools ' +
+      'ecosystem. Phase 02 establishes the client-side validation, worker, ' +
+      'and job scheduling engine foundation.',
   },
 };

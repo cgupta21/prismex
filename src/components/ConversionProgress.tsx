@@ -12,11 +12,7 @@ export function ConversionProgress({
   onRunPreview,
 }: ConversionProgressProps) {
   const isRunning = progress.status === 'running';
-  const buttonLabel = isRunning
-    ? 'Preview running…'
-    : progress.status === 'complete'
-      ? 'Preview again ↻'
-      : 'Preview conversion →';
+  const buttonLabel = isRunning ? 'Converting…' : 'Convert files →';
 
   return (
     <>
@@ -38,7 +34,7 @@ export function ConversionProgress({
       <div
         className="progress"
         role="progressbar"
-        aria-label="Simulated conversion"
+        aria-label="Conversion progress"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress.percentage}

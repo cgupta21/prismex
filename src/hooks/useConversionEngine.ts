@@ -1,0 +1,243 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { CATEGORIES, INITIAL_SAMPLE_QUEUE } from '../data/formats';
+import { registerImageAdapters } from '../engine/adapters/image';
+import { revokeDownloadUrl } from '../engine/downloadUtils';
+import { validateFileInput } from '../engine/fileValidator';
+import { DEFAULT_ENGINE_LIMITS } from '../engine/formatRegistry';
+import { JobScheduler } from '../engine/jobScheduler';
+import type {
+  ConversionProgress,
+  ConversionSettings,
+  FileCategory,
+  QueueItem,
+  SupportedFormat,
+} from '../types/conversion';
+import { getOutputOptions, sizeOf } from '../utils/file';
+
+export function useConversionEngine() {
+  const [activeCategory, setActiveCategory] = useState<FileCategory>('Images');
+  const [queue, setQueue] = useState<QueueItem[]>(INITIAL_SAMPLE_QUEUE);
+  const [settings, setSettings] = useState<ConversionSettings>({
+    quality: 90,
+    preserveMetadata: false,
+  });
+  const [progress, setProgress] = useState<ConversionProgress>({
+    percentage: 0,
+    status: 'idle',
+    message: 'Sample files · Select local files to validate',
+  });
+
+  const nextIdRef = useRef(3);
+  const schedulerRef = useRef<JobScheduler | null>(null);
+  if (!schedulerRef.current) {
+    const scheduler = new JobScheduler(DEFAULT_ENGINE_LIMITS);
+    registerImageAdapters(scheduler);
+    schedulerRef.current = scheduler;
+  }
+
+  useEffect(() => {
+    return () => {
+      queue.forEach((item) => revokeDownloadUrl(item.outputUrl));
+    };
+  }, [queue]);
+
+  const selectCategory = useCallback(
+    (category: FileCategory) => {
+      if (category === activeCategory) return;
+      queue.forEach((item) => schedulerRef.current?.markRemoved(item));
+      setActiveCategory(category);
+      setQueue([]);
+      setProgress({
+        percentage: 0,
+        status: 'idle',
+        message: 'Engine ready · Select local files',
+      });
+    },
+    [activeCategory, queue]
+  );
+
+  const addFiles = useCallback(
+    async (fileList: FileList | File[]) => {
+      const files = Array.from(fileList);
+      if (files.length === 0) return;
+
+      const existingNonSample = queue.filter((item) => !item.sample);
+      if (
+        existingNonSample.length + files.length >
+        DEFAULT_ENGINE_LIMITS.maxBatchFiles
+      ) {
+        setProgress({
+          percentage: 0,
+          status: 'error',
+          message: `Batch limit exceeded (max ${DEFAULT_ENGINE_LIMITS.maxBatchFiles} files).`,
+        });
+        return;
+      }
+
+      const accepted: QueueItem[] = [];
+      let rejectedCount = 0;
+      let lastErrorMessage = '';
+
+      for (const file of files) {
+        const id = nextIdRef.current++;
+        const validation = await validateFileInput(
+          file,
+          activeCategory,
+          DEFAULT_ENGINE_LIMITS,
+          id
+        );
+
+        if (!validation.valid || !validation.extensionFormat) {
+          rejectedCount += 1;
+          lastErrorMessage =
+            validation.error?.message ?? `Rejected "${file.name}".`;
+          continue;
+        }
+
+        const opts = getOutputOptions(activeCategory, file.name);
+        const defaultOut = opts.includes('WEBP') ? 'WEBP' : (opts[0] ?? '');
+
+        accepted.push({
+          id,
+          name: file.name,
+          size: sizeOf(file.size),
+          sizeBytes: file.size,
+          out: defaultOut,
+          sample: false,
+          status: 'ready',
+          progress: 0,
+          file,
+          detectedFormat:
+            validation.detectedFormat ?? validation.extensionFormat,
+        });
+      }
+
+      if (accepted.length > 0) {
+        setQueue((prev) =>
+          prev.filter((item) => !item.sample).concat(accepted)
+        );
+      }
+
+      setProgress({
+        percentage: 0,
+        status: rejectedCount > 0 && accepted.length === 0 ? 'error' : 'idle',
+        message:
+          rejectedCount > 0
+            ? `${rejectedCount} file(s) rejected: ${lastErrorMessage}`
+            : `${accepted.length} file(s) validated locally · Ready`,
+      });
+    },
+    [activeCategory, queue]
+  );
+
+  const updateItemFormat = useCallback((id: number, out: SupportedFormat) => {
+    setQueue((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? { ...item, out, status: 'ready', error: undefined }
+          : item
+      )
+    );
+    setProgress({
+      percentage: 0,
+      status: 'idle',
+      message: 'Output format updated',
+    });
+  }, []);
+
+  const removeItem = useCallback((id: number) => {
+    setQueue((prev) => {
+      const target = prev.find((item) => item.id === id);
+      if (target) schedulerRef.current?.markRemoved(target);
+      return prev.filter((item) => item.id !== id);
+    });
+  }, []);
+
+  const clearQueue = useCallback(() => {
+    queue.forEach((item) => schedulerRef.current?.markRemoved(item));
+    setQueue([]);
+    setProgress({
+      percentage: 0,
+      status: 'idle',
+      message: 'Queue cleared',
+    });
+  }, [queue]);
+
+  const updateQuality = useCallback((quality: number) => {
+    setSettings((prev) => ({ ...prev, quality }));
+  }, []);
+
+  const updatePreserveMetadata = useCallback((preserveMetadata: boolean) => {
+    setSettings((prev) => ({ ...prev, preserveMetadata }));
+  }, []);
+
+  const runConversion = useCallback(async () => {
+    const runnable = queue.filter((item) => !item.sample);
+    if (runnable.length === 0) {
+      setProgress({
+        percentage: 0,
+        status: 'error',
+        message:
+          'Sample items cannot be converted. Choose local files to run the engine.',
+      });
+      return;
+    }
+
+    setProgress({
+      percentage: 0,
+      status: 'running',
+      message: 'Running conversion engine…',
+    });
+
+    await schedulerRef.current?.runBatch(runnable, settings, {
+      onItemUpdate: (itemId, patch) => {
+        setQueue((prev) =>
+          prev.map((item) =>
+            item.id === itemId ? { ...item, ...patch } : item
+          )
+        );
+      },
+    });
+
+    setQueue((latest) => {
+      const failedCount = latest.filter(
+        (item) => !item.sample && item.status === 'failed'
+      ).length;
+      const completedCount = latest.filter(
+        (item) => !item.sample && item.status === 'completed'
+      ).length;
+
+      setProgress({
+        percentage: completedCount > 0 ? 100 : 0,
+        status: failedCount > 0 && completedCount === 0 ? 'error' : 'complete',
+        message:
+          failedCount > 0 && completedCount === 0
+            ? 'Selected conversion is not yet supported in this phase.'
+            : `Completed ${completedCount} · Failed ${failedCount}`,
+      });
+
+      return latest;
+    });
+  }, [queue, settings]);
+
+  const firstItem = queue[0];
+  const prismInput = firstItem?.detectedFormat ?? CATEGORIES[activeCategory][0];
+  const prismOutput = firstItem ? firstItem.out : CATEGORIES[activeCategory][1];
+
+  return {
+    activeCategory,
+    queue,
+    settings,
+    progress,
+    prismInput,
+    prismOutput,
+    selectCategory,
+    addFiles,
+    updateItemFormat,
+    removeItem,
+    clearQueue,
+    updateQuality,
+    updatePreserveMetadata,
+    runConversion,
+  };
+}
