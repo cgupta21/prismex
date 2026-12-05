@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CATEGORIES, INITIAL_SAMPLE_QUEUE } from '../data/formats';
+import { registerArchiveAdapters } from '../engine/adapters/archive';
 import { registerAudioAdapters } from '../engine/adapters/audio';
 import { registerDataAdapters } from '../engine/adapters/data';
 import { registerDocumentAdapters } from '../engine/adapters/document';
 import { registerEbookAdapters } from '../engine/adapters/ebook';
+import { registerFontAdapters } from '../engine/adapters/font';
 import { registerImageAdapters } from '../engine/adapters/image';
 import { registerSpreadsheetAdapters } from '../engine/adapters/spreadsheet';
 import { registerVideoAdapters } from '../engine/adapters/video';
@@ -44,6 +46,8 @@ export function useConversionEngine() {
     registerEbookAdapters(scheduler);
     registerAudioAdapters(scheduler);
     registerVideoAdapters(scheduler);
+    registerArchiveAdapters(scheduler);
+    registerFontAdapters(scheduler);
     schedulerRef.current = scheduler;
   }
 

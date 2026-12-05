@@ -176,4 +176,29 @@ test.describe('PRISMEX E2E Verification', () => {
       mp3Bytes.subarray(0, 3).toString('ascii') === 'ID3';
     expect(isValidMp3).toBe(true);
   });
+
+  test('converts ZIP archive to TAR and verifies download', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Archives' }).click();
+
+    const { zipSync } = await import('fflate');
+    const zipBytes = zipSync({
+      'hello.txt': new TextEncoder().encode('Prismex Archive Test'),
+    });
+
+    await page.setInputFiles('#file-input', {
+      name: 'bundle.zip',
+      mimeType: 'application/zip',
+      buffer: Buffer.from(zipBytes),
+    });
+
+    await expect(page.locator('#queue')).toContainText('bundle.zip');
+    await page.locator('#queue select').selectOption('TAR');
+    await page.click('#convert');
+
+    const downloadLink = page.locator('#queue a[download]');
+    await expect(downloadLink).toBeVisible({ timeout: 10_000 });
+  });
 });
