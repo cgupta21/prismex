@@ -91,11 +91,43 @@ export function encodeTar(entries: ArchiveEntry[]): Uint8Array {
   return out;
 }
 
+function validateTarChecksum(
+  header: Uint8Array,
+  rawName: string,
+  itemId?: number
+): void {
+  const stored = readOctal(header, 148, 8);
+  let unsigned = 0;
+  let signed = 0;
+  for (let i = 0; i < 512; i += 1) {
+    // Treat the checksum field (148..155) as spaces while summing.
+    const byte = i >= 148 && i < 156 ? 0x20 : header[i];
+    unsigned += byte;
+    signed += byte > 127 ? byte - 256 : byte;
+  }
+  if (stored !== unsigned && stored !== signed) {
+    throw createEngineError(
+      'VALIDATION_FAILED',
+      `Invalid TAR: header checksum mismatch for "${rawName || 'unknown'}".`,
+      itemId
+    );
+  }
+}
+
 export function decodeTar(buffer: Uint8Array, itemId?: number): ArchiveEntry[] {
+  if (buffer.length === 0 || buffer.length % 512 !== 0) {
+    throw createEngineError(
+      'VALIDATION_FAILED',
+      'Invalid TAR: size is not a multiple of 512 bytes.',
+      itemId
+    );
+  }
+
   const entries: ArchiveEntry[] = [];
   const decoder = new TextDecoder('utf-8');
   let offset = 0;
   let totalBytes = 0;
+  let sawHeader = false;
 
   while (offset + 512 <= buffer.length) {
     const header = buffer.subarray(offset, offset + 512);
@@ -105,6 +137,8 @@ export function decodeTar(buffer: Uint8Array, itemId?: number): ArchiveEntry[] {
     const rawName = decoder
       .decode(header.subarray(0, 100))
       .replace(/\0.*$/, '');
+    validateTarChecksum(header, rawName, itemId);
+    sawHeader = true;
     const typeFlag = String.fromCharCode(header[156] || 48);
 
     if (typeFlag === '1' || typeFlag === '2') {
@@ -143,6 +177,14 @@ export function decodeTar(buffer: Uint8Array, itemId?: number): ArchiveEntry[] {
     entries.push({ name, data, isDirectory });
 
     offset += Math.ceil(size / 512) * 512;
+  }
+
+  if (!sawHeader) {
+    throw createEngineError(
+      'VALIDATION_FAILED',
+      'Invalid TAR: no archive entries found.',
+      itemId
+    );
   }
 
   return entries;

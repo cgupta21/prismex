@@ -2,13 +2,15 @@
 
 PRISMEX is a local-first file converter frontend in the Gravipress tools ecosystem, built with React, TypeScript, and Vite.
 
-> **Current Status (Phase 01):** Production frontend foundation with UI preview mode. The conversion engine is not yet implemented; simulated conversion previews are clearly labeled.
+> **Current Status (Phase 13H):** The conversion engine, batch workflow, offline PWA, and browser reliability matrix are implemented. All processing runs locally in the browser; no files are uploaded to a server. Phase 13H completed the final integrated reliability gate and reclassified the three unimplemented pairs as disabled.
 
 ## Features
 
 - **Carbon Black Dark Theme & Light Theme**: Preserves the approved Carbon Black dark palette (`#141414` page, `#191919` header/footer, `#202020` workspace, `#181818` upload area, `#FFC93C` accent) and light theme with `localStorage` persistence.
 - **Prismatic Transmutation**: Animated geometric prism SVG reacting to the active queue's input/output formats, with `prefers-reduced-motion` support.
-- **Multi-Category Workspace**: Supports Images, Documents, Data, Audio, Video, Archives, and Fonts with local file selection, drag-and-drop, per-file output format selection, quality slider, and metadata toggle.
+- **Multi-Category Workspace**: Images, Documents, Spreadsheets, Data, Audio, Video, Archives, Fonts, and Ebooks with local file selection, drag-and-drop, per-file output selection, quality controls, and metadata handling.
+- **Runtime Capability Gating**: The UI probes AVIF decoding, compressed audio decoding, and WebCodecs encoders at startup. Conversions the current browser cannot perform are hidden or rejected with a specific message instead of failing during conversion.
+- **Batch Processing & Offline PWA**: Batch ZIP download, individual downloads, cancellation, settings-change invalidation, versioned service-worker caches, and offline conversion from cached application and codec assets.
 - **More Tools Menu**: Links to [Gravipress](https://gravipress.pages.dev/) and marks Prismex as the current application.
 
 ## Commands
@@ -22,10 +24,17 @@ npm run lint         # Run ESLint
 npm run format       # Format codebase with Prettier
 npm run format:check # Verify Prettier formatting
 npm run test:run     # Run Vitest unit/component tests
+npm run test:e2e     # Run the Playwright application regression
 ```
+
+Browser reliability suites use dedicated Playwright configs (`playwright.phase13e.config.ts` through `playwright.phase13h.config.ts`) and the local CSP server in `scripts/csp-server.cjs`.
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Development Roadmap](docs/DEVELOPMENT-ROADMAP.md)
-- [Phase 01 Report](docs/PHASE-01-REPORT.md)
+- [Conversion Reliability Matrix](docs/CONVERSION-RELIABILITY-MATRIX.md)
+- [Format Compatibility](docs/FORMAT-COMPATIBILITY.md)
+- [Security Threat Model](docs/SECURITY-THREAT-MODEL.md)
+- [Third-Party Notices](THIRD-PARTY-NOTICES.md)
+- [Phase 13H Report](docs/PHASE-13H-REPORT.md)

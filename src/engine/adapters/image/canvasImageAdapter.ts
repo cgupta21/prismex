@@ -50,46 +50,115 @@ export function isAnimatedWebp(buffer: ArrayBuffer): boolean {
   return text.includes('ANIM') || text.includes('ANMF');
 }
 
+function stripUrlCss(css: string): string {
+  return css
+    .replace(/@import\b[^;]*;?/gi, '')
+    .replace(/url\s*\(\s*(['"]?)(.*?)\1\s*\)/gi, (match, _quote, inner) =>
+      String(inner).trim().startsWith('#') ? match : ''
+    );
+}
+
+const BLOCKED_SVG_TAGS = new Set([
+  'script',
+  'foreignobject',
+  'iframe',
+  'object',
+  'embed',
+  'audio',
+  'video',
+]);
+
+const CSS_URL_ATTRS = new Set([
+  'style',
+  'fill',
+  'stroke',
+  'filter',
+  'clip-path',
+  'mask',
+  'marker',
+  'marker-start',
+  'marker-mid',
+  'marker-end',
+  'cursor',
+]);
+
+function isExternalReference(raw: string): boolean {
+  const value = raw.trim().toLowerCase();
+  return (
+    value.startsWith('http://') ||
+    value.startsWith('https://') ||
+    value.startsWith('//') ||
+    value.startsWith('javascript:') ||
+    value.startsWith('vbscript:') ||
+    value.startsWith('file:') ||
+    value.startsWith('data:text/html')
+  );
+}
+
 export function sanitizeSvgText(svgText: string): string {
+  // Remove any document type or entity declarations before parsing. SVG in an
+  // <img> is already rendered in secure static mode, but stripping these avoids
+  // relying on that behaviour alone.
+  const withoutDoctype = svgText
+    .replace(/<!DOCTYPE[\s\S]*?(?:\[[\s\S]*?\]\s*)?>/gi, '')
+    .replace(/<!ENTITY[\s\S]*?>/gi, '');
+
   if (typeof DOMParser !== 'undefined') {
     const parser = new DOMParser();
-    const doc = parser.parseFromString(svgText, 'image/svg+xml');
+    const doc = parser.parseFromString(withoutDoctype, 'image/svg+xml');
     const parseError = doc.querySelector('parsererror');
     if (!parseError && doc.documentElement) {
-      const blockedTags = [
-        'script',
-        'foreignobject',
-        'iframe',
-        'object',
-        'embed',
-        'audio',
-        'video',
-      ];
-      blockedTags.forEach((tag) => {
-        doc.querySelectorAll(tag).forEach((el) => el.remove());
+      // Case-insensitive removal of active/embedding elements.
+      Array.from(doc.getElementsByTagName('*')).forEach((el) => {
+        const local = (el.localName || el.tagName).toLowerCase();
+        if (BLOCKED_SVG_TAGS.has(local)) {
+          el.remove();
+        }
       });
 
       doc.querySelectorAll('style').forEach((styleEl) => {
-        const css = styleEl.textContent ?? '';
-        styleEl.textContent = css
-          .replace(/@import\b[^;]*;?/gi, '')
-          .replace(/url\s*\([^)]*\)/gi, '');
+        styleEl.textContent = stripUrlCss(styleEl.textContent ?? '');
       });
 
       doc.querySelectorAll('*').forEach((el) => {
         for (const attr of Array.from(el.attributes)) {
           const name = attr.name.toLowerCase();
-          const val = attr.value.trim().toLowerCase();
+          const tag = (el.localName || el.tagName).toLowerCase();
+          const value = attr.value;
+
           if (name.startsWith('on')) {
             el.removeAttribute(attr.name);
-          } else if (
-            (name === 'href' || name === 'xlink:href' || name === 'src') &&
-            (val.startsWith('http://') ||
-              val.startsWith('https://') ||
-              val.startsWith('javascript:') ||
-              val.startsWith('data:text/html'))
-          ) {
+            continue;
+          }
+
+          // Block <use> of external symbols entirely.
+          if (tag === 'use' && isExternalReference(value)) {
             el.removeAttribute(attr.name);
+            continue;
+          }
+
+          if (isExternalReference(value)) {
+            el.removeAttribute(attr.name);
+            continue;
+          }
+
+          if (name === 'href' || name === 'xlink:href' || name === 'src') {
+            const trimmed = value.trim();
+            const isFragment = trimmed.startsWith('#');
+            const isInlineImage = /^data:image\//i.test(trimmed);
+            if (!isFragment && !isInlineImage) {
+              el.removeAttribute(attr.name);
+            }
+            continue;
+          }
+
+          if (CSS_URL_ATTRS.has(name) && /url\s*\(|@import/i.test(value)) {
+            const cleaned = stripUrlCss(value);
+            if (cleaned.trim()) {
+              el.setAttribute(attr.name, cleaned);
+            } else {
+              el.removeAttribute(attr.name);
+            }
           }
         }
       });
@@ -98,14 +167,53 @@ export function sanitizeSvgText(svgText: string): string {
     }
   }
 
-  return svgText
+  return withoutDoctype
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<foreignobject[\s\S]*?>[\s\S]*?<\/foreignobject>/gi, '')
+    .replace(
+      /<(foreignobject|iframe|object|embed|audio|video)[\s\S]*?>[\s\S]*?<\/\1>/gi,
+      ''
+    )
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(
-      /(xlink:href|href|src)\s*=\s*("https?:\/\/[^"]*"|'https?:\/\/[^']*'|"javascript:[^"]*"|'javascript:[^']*')/gi,
+      /(xlink:href|href|src)\s*=\s*("(?:https?:|\/\/|javascript:|file:|data:text\/html)[^"]*"|'(?:https?:|\/\/|javascript:|file:|data:text\/html)[^']*'|(?:https?:|\/\/)[^\s>]+)/gi,
       ''
+    )
+    .replace(
+      /style\s*=\s*("([^"]*)"|'([^']*)')/gi,
+      (_match, _full, doubleQuoted, singleQuoted) => {
+        const css = stripUrlCss(doubleQuoted ?? singleQuoted ?? '');
+        return css.trim() ? `style="${css}"` : '';
+      }
     );
+}
+
+async function decodeToBitmap(
+  srcFormat: string,
+  sourceBlob: Blob,
+  itemId?: number
+): Promise<ImageBitmap> {
+  try {
+    if (srcFormat === 'SVG' && typeof Image !== 'undefined') {
+      const url = URL.createObjectURL(sourceBlob);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        return await createImageBitmap(img);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+    return await createImageBitmap(sourceBlob);
+  } catch (err) {
+    throw createEngineError(
+      'VALIDATION_FAILED',
+      `Unable to decode ${srcFormat} image: ${
+        err instanceof Error ? err.message : String(err)
+      }`,
+      itemId
+    );
+  }
 }
 
 async function encodeCanvas(
@@ -197,7 +305,7 @@ export class CanvasImageAdapter implements ConversionEngineAdapter {
       sourceBlob = new Blob([request.buffer]);
     }
 
-    const bitmap = await createImageBitmap(sourceBlob);
+    const bitmap = await decodeToBitmap(srcFormat, sourceBlob, request.itemId);
     try {
       if (signal.aborted) {
         throw createEngineError(

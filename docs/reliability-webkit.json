@@ -1,0 +1,2826 @@
+[
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "AVIF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "DISABLED",
+    "error": "Disabled: no tested browser provides a canvas AVIF encoder. The pair is not selectable in the UI."
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "MD",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "PDF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "DOCX",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "HTML",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "CSV",
+    "to": "XLSX",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "ZIP",
+    "to": "TAR",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "ZIP",
+    "to": "GZIP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "TAR",
+    "to": "ZIP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Fonts",
+    "from": "TTF",
+    "to": "WOFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Fonts",
+    "from": "TTF",
+    "to": "WOFF2",
+    "browser": "webkit",
+    "target": "local",
+    "status": "DISABLED",
+    "error": "Disabled: the WOFF2 encoder requires dynamic code generation that the production CSP blocks. The pair is not selectable in the UI."
+  },
+  {
+    "category": "Fonts",
+    "from": "TTF",
+    "to": "OTF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "DISABLED",
+    "error": "Disabled: retargeting TrueType outlines to CFF outlines is not implemented. The pair is not selectable in the UI."
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "FAIL",
+    "error": "114 B · Cannot decode the data in the argument to createImageBitmap"
+  },
+  {
+    "category": "Images",
+    "from": "PNG",
+    "to": "AVIF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "DISABLED",
+    "error": "Disabled: no tested browser provides a canvas AVIF encoder. The pair is not selectable in the UI."
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "MD",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "PDF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "TXT",
+    "to": "DOCX",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "HTML",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "CSV",
+    "to": "XLSX",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "FAIL",
+    "error": "4.3 KB · Load failed"
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "FAIL",
+    "error": "4.3 KB · Load failed"
+  },
+  {
+    "category": "Archives",
+    "from": "ZIP",
+    "to": "TAR",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "ZIP",
+    "to": "GZIP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "TAR",
+    "to": "ZIP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "FAIL",
+    "error": "1 file(s) rejected: File \"test.tar\" does not have a valid TAR signature."
+  },
+  {
+    "category": "Fonts",
+    "from": "TTF",
+    "to": "WOFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "PASS"
+  },
+  {
+    "category": "Fonts",
+    "from": "TTF",
+    "to": "WOFF2",
+    "browser": "webkit",
+    "target": "production",
+    "status": "DISABLED",
+    "error": "Disabled: the WOFF2 encoder requires dynamic code generation that the production CSP blocks. The pair is not selectable in the UI."
+  },
+  {
+    "category": "Fonts",
+    "from": "TTF",
+    "to": "OTF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "DISABLED",
+    "error": "Disabled: retargeting TrueType outlines to CFF outlines is not implemented. The pair is not selectable in the UI."
+  },
+  {
+    "category": "Documents",
+    "from": "DOCX",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "DOCX",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "DOCX",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "DOCX",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "HTML",
+    "to": "MD",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "HTML",
+    "to": "MD",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "DOCX",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "DOCX",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "PDF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "PDF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "MD",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Documents",
+    "from": "PDF",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Documents",
+    "from": "PDF",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Ebooks",
+    "from": "EPUB",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Ebooks",
+    "from": "EPUB",
+    "to": "HTML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Ebooks",
+    "from": "EPUB",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Ebooks",
+    "from": "EPUB",
+    "to": "TXT",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Ebooks",
+    "from": "HTML",
+    "to": "EPUB",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Ebooks",
+    "from": "HTML",
+    "to": "EPUB",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Ebooks",
+    "from": "MD",
+    "to": "EPUB",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Ebooks",
+    "from": "MD",
+    "to": "EPUB",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Ebooks",
+    "from": "TXT",
+    "to": "EPUB",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Ebooks",
+    "from": "TXT",
+    "to": "EPUB",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "JSON",
+    "to": "XLSX",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "JSON",
+    "to": "XLSX",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "TSV",
+    "to": "XLSX",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "TSV",
+    "to": "XLSX",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "XLSX",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "XLSX",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "XLSX",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "XLSX",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "XLSX",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Spreadsheets",
+    "from": "XLSX",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Archives",
+    "from": "GZIP",
+    "to": "TAR",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "GZIP",
+    "to": "TAR",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Archives",
+    "from": "GZIP",
+    "to": "ZIP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "GZIP",
+    "to": "ZIP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Archives",
+    "from": "TAR",
+    "to": "GZIP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Archives",
+    "from": "TAR",
+    "to": "GZIP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "CSV",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "JSON",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TOML",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "TSV",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "XML",
+    "to": "YAML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "CSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "JSON",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "TOML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "TSV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Data",
+    "from": "YAML",
+    "to": "XML",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Fonts",
+    "from": "OTF",
+    "to": "WOFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Fonts",
+    "from": "OTF",
+    "to": "WOFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Fonts",
+    "from": "WOFF",
+    "to": "OTF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Fonts",
+    "from": "WOFF",
+    "to": "OTF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Fonts",
+    "from": "WOFF",
+    "to": "TTF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Fonts",
+    "from": "WOFF",
+    "to": "TTF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can."
+  },
+  {
+    "category": "Images",
+    "from": "AVIF",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "BMP",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "GIF",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "ICO",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "JPG",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "SVG",
+    "to": "WEBP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "BMP",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "ICO",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "JPG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS"
+  },
+  {
+    "category": "Images",
+    "from": "WEBP",
+    "to": "PNG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> AIFF; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> FLAC; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "MOV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS",
+    "note": "Structural validation passed; Playwright WebKit has no media playback codecs in this environment."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "MOV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> MP3; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "MP4",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS",
+    "note": "Structural validation passed; Playwright WebKit has no media playback codecs in this environment."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "MP4",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> OGG; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> WAV; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "WEBM",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> WEBM; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MKV",
+    "to": "WEBM",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> AIFF; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> FLAC; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "MKV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS",
+    "note": "Structural validation passed; Playwright WebKit has no media playback codecs in this environment."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "MKV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> MP3; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "MP4",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS",
+    "note": "Structural validation passed; Playwright WebKit has no media playback codecs in this environment."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "MP4",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> OGG; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> WAV; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "WEBM",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> WEBM; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MOV",
+    "to": "WEBM",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> AIFF; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> FLAC; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "MKV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS",
+    "note": "Structural validation passed; Playwright WebKit has no media playback codecs in this environment."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "MKV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "MOV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS",
+    "note": "Structural validation passed; Playwright WebKit has no media playback codecs in this environment."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "MOV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> MP3; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> OGG; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> WAV; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "WEBM",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> WEBM; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "MP4",
+    "to": "WEBM",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> AIFF; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> FLAC; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MKV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "99.5 KB · Cannot convert WEBM to MKV: the audio track cannot be preserved (undecodable_source_codec).",
+    "note": "Playwright WebKit has no WebCodecs audio/video codecs in this environment; compatible remux pairs are still tested."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MKV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MOV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> MOV; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MOV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> MP3; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MP4",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> MP4; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "MP4",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> OGG; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> WAV; the required codec capability is unavailable.",
+    "note": "Hidden by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Video",
+    "from": "WEBM",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "AAC",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "FLAC",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "M4A",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "OGG",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "MP3",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "FLAC",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "MP3",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "local",
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "note": "Hidden or rejected by runtime capability detection. The pair remains enabled in the matrix but cannot be selected in this browser."
+  },
+  {
+    "category": "Audio",
+    "from": "OGG",
+    "to": "WAV",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "local",
+    "status": "PASS",
+    "note": "AIFF is validated as 16-bit PCM with non-silent samples; Chromium and Firefox do not implement AIFF playback.",
+    "validation": {
+      "container": "aiff",
+      "durationSec": 2,
+      "channels": 2,
+      "sampleRate": 48000,
+      "playback": "unsupported"
+    }
+  },
+  {
+    "category": "Audio",
+    "from": "WAV",
+    "to": "AIFF",
+    "browser": "webkit",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+  }
+]

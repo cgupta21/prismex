@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { StructuredDataAdapter } from '../engine/adapters/data/structuredDataAdapter';
+import { registerDocumentAdapters } from '../engine/adapters/document';
 import { woffToSfnt } from '../engine/adapters/font/woffCodec';
+import { JobScheduler } from '../engine/jobScheduler';
 import { WorkerManager } from '../engine/workerManager';
 import type { ConversionRequest } from '../types/conversion';
 
@@ -91,6 +93,49 @@ describe('WorkerManager & Security Regressions', () => {
     await expect(woffToSfnt(buf)).rejects.toMatchObject({
       code: 'VALIDATION_FAILED',
     });
+  });
+
+  it('preserves clear adapter error messages in scheduler failures', async () => {
+    const scheduler = new JobScheduler();
+    registerDocumentAdapters(scheduler);
+    const updates: Array<Record<string, unknown>> = [];
+    const file = {
+      name: 'unicode.txt',
+      size: 11,
+      type: 'text/plain',
+      arrayBuffer: async () => new TextEncoder().encode('日本語 🚀').buffer,
+    } as unknown as File;
+
+    await scheduler.runBatch(
+      [
+        {
+          id: 1,
+          name: 'unicode.txt',
+          size: '10 B',
+          out: 'PDF',
+          sample: false,
+          status: 'ready',
+          progress: 0,
+          detectedFormat: 'TXT',
+          file,
+        },
+      ],
+      { quality: 90, preserveMetadata: false },
+      {
+        onItemUpdate: (_itemId, patch) => {
+          updates.push(patch as Record<string, unknown>);
+        },
+      }
+    );
+
+    const failed = updates.find((patch) => patch.status === 'failed');
+    expect(failed).toBeDefined();
+    expect(
+      (failed?.error as { code?: string; message?: string } | undefined)?.code
+    ).toBe('UNSUPPORTED_CONVERSION');
+    expect(
+      (failed?.error as { message?: string } | undefined)?.message
+    ).toContain('WinAnsi');
   });
 
   it('executes 20 repeated conversion cycles cleanly without state corruption', async () => {

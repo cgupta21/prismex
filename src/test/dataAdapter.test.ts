@@ -7,6 +7,10 @@ import {
   parseYamlSafe,
   sanitizeFormulaCell,
   sanitizeObject,
+  serializeDelimited,
+  serializeToml,
+  serializeXml,
+  serializeYaml,
 } from '../engine/adapters/data/structuredDataAdapter';
 import type { ConversionRequest } from '../types/conversion';
 
@@ -101,5 +105,99 @@ describe('StructuredDataAdapter', () => {
   it('rejects malformed TOML and handles empty CSV', () => {
     expect(() => parseTomlSafe('not_a_key_value_pair')).toThrow();
     expect(parseDelimited('', ',')).toEqual([]);
+  });
+
+  it('preserves legitimate object keys such as constructor and prototype', () => {
+    const dirty = JSON.parse(
+      '{"constructor":"c","prototype":"p","toString":"t","__proto__":{"x":1}}'
+    );
+    const clean = sanitizeObject(dirty) as Record<string, unknown>;
+    expect(clean.constructor).toBe('c');
+    expect(clean.prototype).toBe('p');
+    expect(clean.toString).toBe('t');
+    expect(Object.prototype.hasOwnProperty.call(clean, '__proto__')).toBe(
+      false
+    );
+  });
+
+  it('round-trips nested JSON through YAML without losing structure or types', () => {
+    const input = [
+      {
+        id: 1,
+        name: 'José 日本語',
+        active: true,
+        score: -42.5,
+        notes: 'line one\nline two, "quoted"',
+        tags: ['alpha', 'beta'],
+        meta: { city: 'Zürich', zip: '00123' },
+        empty: null,
+      },
+    ];
+    const yaml = serializeYaml(input);
+    expect(parseYamlSafe(yaml)).toEqual(input);
+  });
+
+  it('round-trips nested JSON through TOML using dotted keys and arrays', () => {
+    const input = [
+      {
+        id: 1,
+        name: 'José 日本語',
+        active: true,
+        score: -42.5,
+        tags: ['alpha', 'beta'],
+        meta: { city: 'Zürich', zip: '00123' },
+      },
+    ];
+    const toml = serializeToml(input);
+    expect(parseTomlSafe(toml)).toEqual(input);
+  });
+
+  it('rejects values TOML cannot represent instead of dropping them', () => {
+    expect(() => serializeToml([{ empty: null }])).toThrow(/null/i);
+    expect(() => serializeToml([{ nested: [{ a: 1 }] }])).toThrow(
+      /array of objects/i
+    );
+  });
+
+  it('round-trips repeated XML elements and nested children as arrays', () => {
+    const xml = serializeXml([
+      { id: 1, tags: ['alpha', 'beta'], meta: { city: 'Zürich' } },
+    ]);
+    expect(parseXmlSafe(xml)).toEqual([
+      { id: '1', tags: ['alpha', 'beta'], meta: { city: 'Zürich' } },
+    ]);
+  });
+
+  it('preserves single-item and empty arrays/objects in XML', () => {
+    const xml = serializeXml([
+      { one: ['only'], none: [], obj: {}, nested: [] },
+    ]);
+    expect(parseXmlSafe(xml)).toEqual([
+      { one: ['only'], none: [], obj: {}, nested: [] },
+    ]);
+  });
+
+  it('rejects null XML values instead of silently turning them into text', () => {
+    expect(() => serializeXml([{ empty: null }])).toThrow(/null/i);
+  });
+
+  it('rejects XML attributes and illegal element names clearly', () => {
+    expect(() =>
+      parseXmlSafe('<root><item id="1"><a>x</a></item></root>')
+    ).toThrow(/attributes/i);
+    expect(() => serializeXml([{ 'bad name': 'x' }])).toThrow(
+      /XML element name/i
+    );
+  });
+
+  it('keeps leading-zero text and formula-looking text intact in delimited output', () => {
+    const csv = serializeDelimited(
+      [{ code: '00123', formula: '=1+1', negative: '-2+3' }],
+      ','
+    );
+    expect(csv.split('\n')[1]).toBe("00123,'=1+1,'-2+3");
+    expect(parseDelimited(csv, ',')).toEqual([
+      { code: '00123', formula: "'=1+1", negative: "'-2+3" },
+    ]);
   });
 });

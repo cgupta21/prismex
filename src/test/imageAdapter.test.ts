@@ -35,6 +35,23 @@ describe('CanvasImageAdapter', () => {
     expect(clean).not.toContain('https://evil.com');
   });
 
+  it('blocks protocol-relative external references and CSS url() in SVG', () => {
+    const dirty =
+      '<!DOCTYPE svg [<!ENTITY x "y">]>' +
+      '<svg xmlns="http://www.w3.org/2000/svg">' +
+      '<image href="//evil.example/a.png"/>' +
+      '<use xlink:href="https://evil.example/s"/>' +
+      '<rect style="fill:url(https://evil.example/x)" onload="alert(1)"/>' +
+      '<rect fill="url(#localGradient)"/>' +
+      '</svg>';
+    const clean = sanitizeSvgText(dirty);
+    expect(clean).not.toContain('evil.example');
+    expect(clean).not.toContain('onload=');
+    expect(clean).not.toContain('<!DOCTYPE');
+    expect(clean).not.toContain('<!ENTITY');
+    expect(clean).toContain('url(#localGradient)');
+  });
+
   it('rejects oversized decoded images and closes ImageBitmap', async () => {
     const closeSpy = vi.fn();
     vi.stubGlobal(

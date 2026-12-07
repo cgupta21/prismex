@@ -60,4 +60,33 @@ describe('XlsxSpreadsheetAdapter', () => {
     const rows = await parseXlsxToRows(buf);
     expect(rows).toEqual([{ a: '1', b: '2' }]);
   });
+
+  it('keeps formula-looking values intact in inline-string XLSX cells', async () => {
+    const buf = await buildXlsxFromRows([
+      { formula: '=1+1', negative: '-2+3', code: '00123', exponent: '-1e3' },
+    ]);
+    const rows = await parseXlsxToRows(buf);
+    expect(rows).toEqual([
+      {
+        formula: '=1+1',
+        negative: '-2+3',
+        code: '00123',
+        exponent: '-1e3',
+      },
+    ]);
+  });
+
+  it('parses numeric XLSX cells as numbers without changing text cells', async () => {
+    const encoder = new TextEncoder();
+    const numericSheet = zipSync({
+      'xl/worksheets/sheet1.xml': encoder.encode(
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' +
+          '<row r="1"><c r="A1" t="inlineStr"><is><t>code</t></is></c><c r="B1" t="inlineStr"><is><t>count</t></is></c></row>' +
+          '<row r="2"><c r="A2" t="inlineStr"><is><t>00123</t></is></c><c r="B2"><v>-42.5</v></c></row>' +
+          '</sheetData></worksheet>'
+      ),
+    });
+    const rows = await parseXlsxToRows(numericSheet.buffer as ArrayBuffer);
+    expect(rows).toEqual([{ code: '00123', count: -42.5 }]);
+  });
 });

@@ -23,6 +23,15 @@ const HEAVYWEIGHT_ADAPTERS = new Set([
   'web-audio-pcm-adapter',
 ]);
 
+function isConversionError(value: unknown): value is ConversionError {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as ConversionError).code === 'string' &&
+    typeof (value as ConversionError).message === 'string'
+  );
+}
+
 export class JobScheduler {
   private readonly limits: EngineLimits;
   private readonly adapters = new Map<string, ConversionEngineAdapter>();
@@ -225,11 +234,13 @@ export class JobScheduler {
       });
     } catch (err) {
       if (this.isStale(item.id, controller.signal)) return;
-      const error: ConversionError = createEngineError(
-        'UNKNOWN_ERROR',
-        err instanceof Error ? err.message : 'Conversion failed.',
-        item.id
-      );
+      const error: ConversionError = isConversionError(err)
+        ? { ...err, itemId: err.itemId ?? item.id }
+        : createEngineError(
+            'UNKNOWN_ERROR',
+            err instanceof Error ? err.message : 'Conversion failed.',
+            item.id
+          );
       callbacks.onItemUpdate(item.id, {
         status: 'failed',
         progress: 0,

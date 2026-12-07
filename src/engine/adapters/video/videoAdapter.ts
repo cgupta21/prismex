@@ -1,4 +1,9 @@
 import type {
+  ConversionAudioOptions,
+  ConversionVideoOptions,
+  MediaCodec,
+} from 'mediabunny';
+import type {
   ConversionEngineAdapter,
   ConversionRequest,
   ConversionResult,
@@ -73,7 +78,6 @@ export class VideoConversionAdapter implements ConversionEngineAdapter {
         request.itemId
       );
     }
-
     onProgress(5, 'Loading video engine…');
     const mb = await import('mediabunny');
 
@@ -93,6 +97,17 @@ export class VideoConversionAdapter implements ConversionEngineAdapter {
       }
 
       const isAudioExtract = AUDIO_EXTRACT_OUTPUTS.has(dst);
+      if (
+        isAudioExtract &&
+        typeof AudioDecoder === 'undefined' &&
+        typeof AudioContext === 'undefined'
+      ) {
+        throw createEngineError(
+          'UNSUPPORTED_CONVERSION',
+          `Cannot extract audio to ${dst}: this browser cannot decode compressed audio.`,
+          request.itemId
+        );
+      }
       const target = new mb.BufferTarget();
       const format =
         dst === 'WEBM'
@@ -106,19 +121,64 @@ export class VideoConversionAdapter implements ConversionEngineAdapter {
                 : new mb.Mp4OutputFormat();
 
       const output = new mb.Output({ format, target });
+      const primaryAudio = await input.getPrimaryAudioTrack();
+      const audioCodec: MediaCodec | null = primaryAudio
+        ? await primaryAudio.getCodec()
+        : null;
+
+      let videoOptions: ConversionVideoOptions | undefined;
+      let audioOptions: ConversionAudioOptions | undefined;
+      if (isAudioExtract) {
+        videoOptions = { discard: true };
+      } else if (dst === 'MP4' || dst === 'MOV') {
+        // VP8/VP9/AV1 video is not portable inside QuickTime-style MP4/MOV;
+        // request standard H.264 output so the result is playable outside the
+        // browser that produced it. Opus may remain if the browser has no AAC
+        // encoder; Opus-in-ISOBMFF is standardized and plays in Chromium and
+        // Firefox.
+        videoOptions = { codec: 'avc' };
+        if (primaryAudio && (await mb.canEncodeAudio('aac'))) {
+          audioOptions = { codec: 'aac' };
+        }
+      } else if (dst === 'WEBM') {
+        videoOptions = { codec: 'vp9' };
+        if (primaryAudio) audioOptions = { codec: 'opus' };
+      } else if (dst === 'MKV') {
+        // Keep Opus instead of letting the default codec choice transcode it
+        // to AAC, which fails on browsers without an audio encoder.
+        if (audioCodec === 'opus') audioOptions = { codec: 'opus' };
+      }
+
       const conversion = await mb.Conversion.init({
         input,
         output,
-        video: isAudioExtract ? { discard: true } : undefined,
+        video: videoOptions,
+        audio: audioOptions,
       });
 
       if (!conversion.isValid) {
         const reason =
+          conversion.discardedTracks.find(
+            (track) => track.reason !== 'discarded_by_user'
+          )?.reason ??
           conversion.discardedTracks[0]?.reason ??
           'No compatible codecs available in this browser.';
         throw createEngineError(
           'UNSUPPORTED_CONVERSION',
           `Cannot convert ${request.sourceFormat} to ${dst}: ${reason}`,
+          request.itemId
+        );
+      }
+
+      const lostPrimaryTrack = conversion.discardedTracks.find(
+        (item) =>
+          item.reason !== 'discarded_by_user' &&
+          (item.track.type === 'video' || item.track.type === 'audio')
+      );
+      if (lostPrimaryTrack) {
+        throw createEngineError(
+          'UNSUPPORTED_CONVERSION',
+          `Cannot convert ${request.sourceFormat} to ${dst}: the ${lostPrimaryTrack.track.type} track cannot be preserved (${lostPrimaryTrack.reason}).`,
           request.itemId
         );
       }

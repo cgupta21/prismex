@@ -7,7 +7,6 @@ import type {
 import { createEngineError } from '../../errors';
 import {
   parseDelimited,
-  sanitizeFormulaCell,
   sanitizeObject,
   serializeDelimited,
 } from '../data/structuredDataAdapter';
@@ -49,7 +48,7 @@ function colLetterToIndex(letters: string): number {
 export async function parseXlsxToRows(
   buffer: ArrayBuffer,
   itemId?: number
-): Promise<Record<string, string>[]> {
+): Promise<Record<string, string | number>[]> {
   const { unzipSync } = await import('fflate');
 
   let totalDecompressed = 0;
@@ -121,9 +120,9 @@ export async function parseXlsxToRows(
     );
   }
 
-  const grid: string[][] = [];
+  const grid: Array<Array<string | number>> = [];
   for (const rowEl of rowEls) {
-    const rowValues: string[] = [];
+    const rowValues: Array<string | number> = [];
     for (const cell of Array.from(rowEl.querySelectorAll('c'))) {
       const ref = cell.getAttribute('r') ?? '';
       const colMatch = ref.match(/^[A-Z]+/);
@@ -132,14 +131,22 @@ export async function parseXlsxToRows(
         : rowValues.length;
       const type = cell.getAttribute('t');
 
-      let val = '';
+      let val: string | number = '';
       if (type === 's') {
         const idx = Number(cell.querySelector('v')?.textContent ?? '-1');
         val = sharedStrings[idx] ?? '';
       } else if (type === 'inlineStr') {
         val = cell.querySelector('is')?.textContent ?? '';
       } else {
-        val = cell.querySelector('v')?.textContent ?? '';
+        const rawValue = cell.querySelector('v')?.textContent ?? '';
+        if (
+          (type === null || type === 'n') &&
+          /^-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(rawValue)
+        ) {
+          val = Number(rawValue);
+        } else {
+          val = rawValue;
+        }
       }
 
       while (rowValues.length < colIdx) {
@@ -151,12 +158,12 @@ export async function parseXlsxToRows(
   }
 
   if (grid.length === 0) return [];
-  const headers = grid[0].map((h) => h.trim() || 'column');
-  const records: Record<string, string>[] = [];
+  const headers = grid[0].map((h) => String(h).trim() || 'column');
+  const records: Array<Record<string, string | number>> = [];
 
   for (let r = 1; r < grid.length; r += 1) {
     const row = grid[r];
-    const obj: Record<string, string> = {};
+    const obj: Record<string, string | number> = {};
     for (let c = 0; c < headers.length; c += 1) {
       obj[headers[c]] = row[c] ?? '';
     }
@@ -177,9 +184,10 @@ export async function buildXlsxFromRows(
     ...rows.map((row) =>
       headers.map((h) => {
         const v = row[h];
-        return v === null || v === undefined
-          ? ''
-          : sanitizeFormulaCell(String(v));
+        // Cells are written as inline strings, so spreadsheet applications
+        // treat the content as text and never evaluate it as a formula.
+        // Prefixing an apostrophe here would corrupt legitimate values.
+        return v === null || v === undefined ? '' : String(v);
       })
     ),
   ];
@@ -189,7 +197,9 @@ export async function buildXlsxFromRows(
       const cells = row
         .map((val, cIdx) => {
           const ref = `${colIndexToLetter(cIdx)}${rIdx + 1}`;
-          return `<c r="${ref}" t="inlineStr"><is><t>${escapeXml(val)}</t></is></c>`;
+          return `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${escapeXml(
+            val
+          )}</t></is></c>`;
         })
         .join('');
       return `<row r="${rIdx + 1}">${cells}</row>`;

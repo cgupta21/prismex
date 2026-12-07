@@ -16,6 +16,8 @@ import {
 import { JobScheduler } from '../engine/jobScheduler';
 import { validateConversionOutput } from '../engine/outputValidator';
 import { detectSignature } from '../engine/signatureDetector';
+import { setRuntimeCapabilitiesForTests } from '../utils/capabilities';
+import { getOutputOptions, unavailableReason } from '../utils/file';
 import type {
   ConversionEngineAdapter,
   ConversionResult,
@@ -63,6 +65,115 @@ describe('Signature Detection & File Validation', () => {
   it('detects PNG and JPG magic bytes', () => {
     expect(detectSignature(PNG_HEADER.buffer)).toBe('PNG');
     expect(detectSignature(JPG_HEADER.buffer)).toBe('JPG');
+  });
+
+  it('distinguishes WebM from Matroska by EBML DocType', () => {
+    const encode = (doctype: string): ArrayBuffer => {
+      const bytes = new Uint8Array(4 + 2 + 2 + doctype.length);
+      bytes.set([0x1a, 0x45, 0xdf, 0xa3, 0x42, 0x82, 0x80 | doctype.length], 0);
+      for (let i = 0; i < doctype.length; i += 1) {
+        bytes[7 + i] = doctype.charCodeAt(i);
+      }
+      return bytes.buffer;
+    };
+    expect(detectSignature(encode('webm'))).toBe('WEBM');
+    expect(detectSignature(encode('matroska'))).toBe('MKV');
+  });
+
+  it('offers video-to-audio extraction targets in the video category', () => {
+    const adapterId = 'video-options-test';
+    registerConversionPair({
+      from: 'MP4',
+      to: 'WAV',
+      adapterId,
+      availability: 'implemented',
+    });
+    registerConversionPair({
+      from: 'MP4',
+      to: 'WEBM',
+      adapterId,
+      availability: 'implemented',
+    });
+    try {
+      const options = getOutputOptions('Video', 'clip.mp4');
+      expect(options).toContain('WAV');
+      expect(options).toContain('WEBM');
+      expect(options).not.toContain('AVI');
+      expect(options).not.toContain('MP4');
+    } finally {
+      unregisterConversionAdapter(adapterId);
+    }
+  });
+
+  it('hides conversions that the current browser cannot perform', () => {
+    const adapterId = 'capability-gating-test';
+    for (const [from, to] of [
+      ['MP4', 'MOV'],
+      ['MP4', 'MKV'],
+      ['MP4', 'WAV'],
+      ['MP4', 'WEBM'],
+      ['MP3', 'WAV'],
+      ['WAV', 'AIFF'],
+      ['WAV', 'MP3'],
+      ['WAV', 'FLAC'],
+      ['WAV', 'OGG'],
+      ['AVIF', 'PNG'],
+    ] as const) {
+      registerConversionPair({
+        from,
+        to,
+        adapterId,
+        availability: 'implemented',
+      });
+    }
+
+    try {
+      setRuntimeCapabilitiesForTests({
+        avifDecode: false,
+        compressedAudioDecode: false,
+        avcEncode: false,
+        vp9Encode: false,
+        opusEncode: false,
+        aacEncode: false,
+      });
+      expect(getOutputOptions('Video', 'clip.mp4')).toEqual(['MOV', 'MKV']);
+      expect(getOutputOptions('Video', 'clip.webm')).toEqual([]);
+      expect(getOutputOptions('Audio', 'voice.mp3')).toEqual([]);
+      expect(getOutputOptions('Audio', 'voice.wav')).toEqual([
+        'AIFF',
+        'MP3',
+        'FLAC',
+        'OGG',
+      ]);
+      expect(getOutputOptions('Images', 'photo.avif')).toEqual([]);
+      expect(unavailableReason('Images', 'photo.avif')).toContain(
+        'cannot decode AVIF'
+      );
+      expect(unavailableReason('Audio', 'voice.mp3')).toContain(
+        'cannot decode compressed audio'
+      );
+      expect(unavailableReason('Fonts', 'font.woff2')).toContain(
+        'WOFF2 conversion is disabled'
+      );
+
+      setRuntimeCapabilitiesForTests({
+        avifDecode: false,
+        compressedAudioDecode: true,
+        avcEncode: false,
+        vp9Encode: false,
+        opusEncode: false,
+        aacEncode: false,
+      });
+      expect(getOutputOptions('Audio', 'voice.mp3')).toEqual(['WAV']);
+      expect(getOutputOptions('Video', 'clip.mp4')).toEqual([
+        'MOV',
+        'MKV',
+        'WAV',
+      ]);
+    } finally {
+      unregisterConversionAdapter(adapterId);
+      setRuntimeCapabilitiesForTests({});
+    }
   });
 
   it('rejects empty files', async () => {

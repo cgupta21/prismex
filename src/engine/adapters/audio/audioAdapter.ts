@@ -40,23 +40,28 @@ export async function encodeWithWasm(
   sampleRate: number,
   quality: number
 ): Promise<ArrayBuffer> {
-  const { createMp3Encoder, createOggEncoder } =
-    await import('wasm-media-encoders');
+  const { createEncoder } = await import('wasm-media-encoders');
   const channelCount = (channels.length >= 2 ? 2 : 1) as 1 | 2;
   const mixed = mixChannels(channels, channelCount);
 
   const encoder =
-    dst === 'MP3' ? await createMp3Encoder() : await createOggEncoder();
+    dst === 'MP3'
+      ? await createEncoder('audio/mpeg', '/wasm/mp3.wasm')
+      : await createEncoder('audio/ogg', '/wasm/ogg.wasm');
 
   if (dst === 'MP3') {
-    (encoder as Awaited<ReturnType<typeof createMp3Encoder>>).configure({
+    (
+      encoder as Awaited<ReturnType<typeof createEncoder<'audio/mpeg'>>>
+    ).configure({
       channels: channelCount,
       sampleRate,
       bitrate: qualityToBitrate(quality),
     });
   } else {
     const vbrQuality = Math.min(10, Math.max(1, Math.round(quality / 10)));
-    (encoder as Awaited<ReturnType<typeof createOggEncoder>>).configure({
+    (
+      encoder as Awaited<ReturnType<typeof createEncoder<'audio/ogg'>>>
+    ).configure({
       channels: channelCount,
       sampleRate,
       vbrQuality,
@@ -125,10 +130,27 @@ export class AudioConversionAdapter implements ConversionEngineAdapter {
 
     onProgress(25, 'Decoding audio…');
     const src = request.sourceFormat.toUpperCase();
-    const decoded =
-      src === 'WAV'
-        ? decodeWavPcm(request.buffer)
-        : await decodeAudioToPcm(request.buffer, signal, request.itemId);
+    let decoded: { channels: Float32Array[]; sampleRate: number };
+    try {
+      decoded =
+        src === 'WAV'
+          ? decodeWavPcm(request.buffer)
+          : await decodeAudioToPcm(request.buffer, signal, request.itemId);
+    } catch (error) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        'code' in error &&
+        'message' in error
+      ) {
+        throw error;
+      }
+      throw createEngineError(
+        'UNSUPPORTED_CONVERSION',
+        `This browser cannot decode ${src} audio. Try WAV input or a different browser.`,
+        request.itemId
+      );
+    }
 
     if (signal.aborted) {
       throw createEngineError(

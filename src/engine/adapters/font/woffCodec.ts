@@ -161,6 +161,7 @@ export async function woffToSfnt(
   outView.setUint16(10, numTables * 16 - searchRange, false);
 
   let dataOffset = pad4(12 + numTables * 16);
+  let headOffset = -1;
 
   for (let i = 0; i < numTables; i += 1) {
     const woffDir = 44 + i * 20;
@@ -181,6 +182,10 @@ export async function woffToSfnt(
     const compressed = srcBytes.subarray(offset, offset + compLength);
     const raw = compLength < origLength ? unzlibSync(compressed) : compressed;
 
+    if (tag === 0x68656164) {
+      headOffset = dataOffset;
+    }
+
     const sfntDir = 12 + i * 16;
     outView.setUint32(sfntDir, tag, false);
     outView.setUint32(sfntDir + 4, checksum, false);
@@ -189,6 +194,19 @@ export async function woffToSfnt(
 
     outBytes.set(raw, dataOffset);
     dataOffset += pad4(origLength);
+  }
+
+  // Recompute head.checkSumAdjustment for the new SFNT layout. The WOFF
+  // directory only carries per-table checksums; without this the whole-font
+  // checksum is stale and strict consumers can reject the font.
+  if (headOffset >= 0 && headOffset + 12 <= out.byteLength) {
+    outView.setUint32(headOffset + 8, 0, false);
+    let sum = 0;
+    const limit = outBytes.length - (outBytes.length % 4);
+    for (let i = 0; i < limit; i += 4) {
+      sum = (sum + outView.getUint32(i, false)) >>> 0;
+    }
+    outView.setUint32(headOffset + 8, (0xb1b0afba - sum) >>> 0, false);
   }
 
   return { buffer: out, flavor };

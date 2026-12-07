@@ -79,7 +79,22 @@ export async function validateFileInput(
     };
   }
 
-  if (candidateDef.category !== expectedCategory) {
+  const isSpreadsheetTabular =
+    expectedCategory === 'Spreadsheets' &&
+    (candidateDef.id === 'CSV' ||
+      candidateDef.id === 'TSV' ||
+      candidateDef.id === 'JSON');
+  const isEbookSource =
+    expectedCategory === 'Ebooks' &&
+    (candidateDef.id === 'TXT' ||
+      candidateDef.id === 'MD' ||
+      candidateDef.id === 'HTML');
+
+  if (
+    candidateDef.category !== expectedCategory &&
+    !isSpreadsheetTabular &&
+    !isEbookSource
+  ) {
     return {
       valid: false,
       extensionFormat: candidateDef.id,
@@ -91,13 +106,25 @@ export async function validateFileInput(
     };
   }
 
-  const headerSlice = await file.slice(0, 64).arrayBuffer();
+  const headerSlice = await file.slice(0, 512).arrayBuffer();
   const detected = detectSignature(headerSlice);
 
   if (detected) {
     const isZipContainer =
       detected === 'ZIP' && ZIP_CONTAINER_FORMATS.includes(candidateDef.id);
-    const isSame = detected === candidateDef.id || isZipContainer;
+    const isEbmlContainer =
+      (detected === 'MKV' || detected === 'WEBM') &&
+      (candidateDef.id === 'WEBM' || candidateDef.id === 'MKV');
+    const isIsobmffAudio =
+      (detected === 'MP4' || detected === 'MOV' || detected === 'M4A') &&
+      (candidateDef.id === 'MP4' ||
+        candidateDef.id === 'MOV' ||
+        candidateDef.id === 'M4A');
+    const isSame =
+      detected === candidateDef.id ||
+      isZipContainer ||
+      isEbmlContainer ||
+      isIsobmffAudio;
 
     if (!isSame && !TEXT_BASED_FORMATS.includes(candidateDef.id)) {
       return {
@@ -116,7 +143,8 @@ export async function validateFileInput(
     return {
       valid: true,
       extensionFormat: candidateDef.id,
-      detectedFormat: isZipContainer ? candidateDef.id : detected,
+      detectedFormat:
+        isZipContainer || isIsobmffAudio ? candidateDef.id : detected,
       signatureMatched: true,
     };
   }

@@ -14,6 +14,31 @@ import {
 export const EBOOK_ADAPTER_ID = 'epub-ebook-adapter';
 export const MAX_EPUB_DECOMPRESSED_BYTES = 50 * 1024 * 1024; // 50 MB
 
+function escapeXmlText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export function htmlFragmentToXhtml(html: string): string {
+  if (
+    typeof DOMParser === 'undefined' ||
+    typeof XMLSerializer === 'undefined'
+  ) {
+    return html;
+  }
+  const doc = new DOMParser().parseFromString(
+    `<body>${html}</body>`,
+    'text/html'
+  );
+  const serializer = new XMLSerializer();
+  return Array.from(doc.body.childNodes)
+    .map((node) => serializer.serializeToString(node))
+    .join('');
+}
+
 export async function parseEpubChapters(
   buffer: ArrayBuffer,
   itemId?: number
@@ -112,15 +137,18 @@ export async function buildEpubFromHtml(
 ): Promise<ArrayBuffer> {
   const { zipSync } = await import('fflate');
   const encoder = new TextEncoder();
+  const safeTitle = escapeXmlText(title || 'Prismex Document');
+  const xhtmlBody = htmlFragmentToXhtml(bodyHtml);
 
   const xhtml =
     '<?xml version="1.0" encoding="utf-8"?>' +
     '<!DOCTYPE html>' +
     '<html xmlns="http://www.w3.org/1999/xhtml"><head>' +
-    `<title>${title}</title></head><body>${bodyHtml}</body></html>`;
+    `<title>${safeTitle}</title></head><body>${xhtmlBody}</body></html>`;
 
-  const files: Record<string, Uint8Array> = {
-    mimetype: encoder.encode('application/epub+zip'),
+  const files: Record<string, Uint8Array | [Uint8Array, { level: 0 }]> = {
+    // EPUB requires the mimetype entry to be first and stored uncompressed.
+    mimetype: [encoder.encode('application/epub+zip'), { level: 0 }],
     'META-INF/container.xml': encoder.encode(
       '<?xml version="1.0" encoding="UTF-8"?>' +
         '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">' +
@@ -132,7 +160,7 @@ export async function buildEpubFromHtml(
         '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid">' +
         '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">' +
         `<dc:identifier id="uid">urn:uuid:prismex-${Date.now()}</dc:identifier>` +
-        `<dc:title>${title}</dc:title><dc:language>en</dc:language></metadata>` +
+        `<dc:title>${safeTitle}</dc:title><dc:language>en</dc:language></metadata>` +
         '<manifest><item id="ch1" href="chapter1.xhtml" media-type="application/xhtml+xml"/></manifest>' +
         '<spine><itemref idref="ch1"/></spine></package>'
     ),
@@ -201,7 +229,7 @@ export class EpubEbookAdapter implements ConversionEngineAdapter {
         ? sanitizeHtmlContent(markdownToHtml(raw))
         : src === 'HTML'
           ? sanitizeHtmlContent(raw)
-          : `<pre>${raw.replace(/</g, '&lt;')}</pre>`;
+          : `<pre>${escapeXmlText(raw)}</pre>`;
 
     const epubBuffer = await buildEpubFromHtml(request.fileName, bodyHtml);
     onProgress(100, 'Done');

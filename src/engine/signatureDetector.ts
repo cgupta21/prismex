@@ -24,10 +24,39 @@ function matchesAscii(
   return true;
 }
 
+function ebmlDocType(bytes: Uint8Array): string | undefined {
+  const id = [0x42, 0x82];
+  for (let i = 0; i + 2 < bytes.length; i += 1) {
+    if (bytes[i] !== id[0] || bytes[i + 1] !== id[1]) continue;
+    const sizePos = i + 2;
+    const first = bytes[sizePos];
+    if (first === undefined) return undefined;
+    let length = 1;
+    let mask = 0x80;
+    while (length <= 8 && !(first & mask)) {
+      mask >>= 1;
+      length += 1;
+    }
+    if (length > 8) return undefined;
+    let size = first & (mask - 1);
+    for (let j = 1; j < length; j += 1) {
+      size = size * 256 + (bytes[sizePos + j] ?? 0);
+    }
+    const start = sizePos + length;
+    if (size <= 0 || start + size > bytes.length) return undefined;
+    let text = '';
+    for (let j = 0; j < size; j += 1) {
+      text += String.fromCharCode(bytes[start + j]);
+    }
+    return text.toLowerCase();
+  }
+  return undefined;
+}
+
 export function detectSignature(
   buffer: ArrayBuffer
 ): SupportedFormat | undefined {
-  const bytes = new Uint8Array(buffer.slice(0, 64));
+  const bytes = new Uint8Array(buffer.slice(0, 512));
   if (bytes.length === 0) return undefined;
 
   if (
@@ -80,6 +109,9 @@ export function detectSignature(
   if (matchesAscii(bytes, 0, 'OggS')) {
     return 'OGG';
   }
+  if (bytes[0] === 0xff && (bytes[1] & 0xf6) === 0xf0 && bytes.length > 2) {
+    return 'AAC';
+  }
   if (matchesAscii(bytes, 0, 'ID3') || matchesBytes(bytes, 0, [0xff, 0xfb])) {
     return 'MP3';
   }
@@ -90,7 +122,7 @@ export function detectSignature(
     return 'MP4';
   }
   if (matchesBytes(bytes, 0, [0x1a, 0x45, 0xdf, 0xa3])) {
-    return 'MKV';
+    return ebmlDocType(bytes) === 'webm' ? 'WEBM' : 'MKV';
   }
   if (matchesAscii(bytes, 0, 'wOFF')) {
     return 'WOFF';
@@ -103,6 +135,13 @@ export function detectSignature(
   }
   if (matchesBytes(bytes, 0, [0x00, 0x01, 0x00, 0x00])) {
     return 'TTF';
+  }
+
+  if (matchesAscii(bytes, 0, 'TTF')) {
+    return 'TTF';
+  }
+  if (bytes.length >= 263 && matchesAscii(bytes, 257, 'ustar')) {
+    return 'TAR';
   }
 
   return undefined;

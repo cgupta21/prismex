@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'prismex-v1';
+const CACHE_VERSION = 'prismex-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -38,6 +38,27 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.protocol === 'blob:' || url.protocol === 'data:') return;
+
+  const isNavigation = request.mode === 'navigate';
+  const isWasm = url.pathname.startsWith('/wasm/');
+
+  // Navigations and codec WASM files use network-first so a new deployment
+  // replaces both the application shell and unhashed codec assets. Fall back
+  // to the cache when offline.
+  if (isNavigation || isWasm) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached ?? Response.error()))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {

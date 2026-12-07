@@ -25,7 +25,8 @@ import type {
   QueueItem,
   SupportedFormat,
 } from '../types/conversion';
-import { getOutputOptions, sizeOf } from '../utils/file';
+import { ensureRuntimeCapabilities } from '../utils/capabilities';
+import { getOutputOptions, sizeOf, unavailableReason } from '../utils/file';
 
 export function useConversionEngine() {
   const [activeCategory, setActiveCategory] = useState<FileCategory>('Images');
@@ -56,6 +57,18 @@ export function useConversionEngine() {
     schedulerRef.current = scheduler;
   }
 
+  const [, setCapabilitiesVersion] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    void ensureRuntimeCapabilities().then(() => {
+      if (active) setCapabilitiesVersion((version) => version + 1);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   useEffect(() => {
     return () => {
       queue.forEach((item) => revokeDownloadUrl(item.outputUrl));
@@ -81,6 +94,8 @@ export function useConversionEngine() {
     async (fileList: FileList | File[]) => {
       const files = Array.from(fileList);
       if (files.length === 0) return;
+
+      await ensureRuntimeCapabilities();
 
       const existingNonSample = queue.filter((item) => !item.sample);
       if (
@@ -116,6 +131,11 @@ export function useConversionEngine() {
         }
 
         const opts = getOutputOptions(activeCategory, file.name);
+        if (opts.length === 0) {
+          rejectedCount += 1;
+          lastErrorMessage = unavailableReason(activeCategory, file.name);
+          continue;
+        }
         const defaultOut = opts.includes('WEBP') ? 'WEBP' : (opts[0] ?? '');
 
         accepted.push({
