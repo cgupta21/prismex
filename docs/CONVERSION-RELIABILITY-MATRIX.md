@@ -1,6 +1,6 @@
 # PRISMEX Conversion Reliability Matrix
 
-Updated by Phase 13H. Phase 13H results were produced by real Playwright UI uploads against the local production build served through the CSP server at `http://127.0.0.1:4174`. Downloaded audio outputs were parsed independently with Python standard-library container parsers and decoded with the browser `AudioContext` where the format is playable. Phase 13E document, spreadsheet, and ebook results, Phase 13F image, structured-data, archive, and font results, and Phase 13G video results remain in place and were rerun against the same build.
+Updated by Phase 14B. Local Phase 13E/13F/13G/13H evidence remains unchanged. Phase 14B reran the priority historically failing pairs and the full Phase 13E/13F/13G/13H conversion matrices plus integration/app checks against the live production deployment at `https://prismex.pages.dev` (commit `9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c`). Downloaded outputs were validated with the same container parsers/validators used for local verification.
 
 Phase 13H adds the missing `WAV → AIFF` pair and all 22 compressed-audio input pairs. It also reclassifies the three unimplemented pairs (`PNG → AVIF`, `TTF → WOFF2`, `TTF → OTF`) from `FAIL` to `DISABLED`. No production deployment was performed.
 
@@ -8,18 +8,18 @@ The enabled matrix contains 157 pairs per browser: Audio 26, Images 35, Video 32
 
 ## Current Summary
 
-| Scope                                         | Chromium                                    | Firefox                                     | WebKit                                      |
-| --------------------------------------------- | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
-| Phase 13E local pairs (24 per browser)        | 24 PASS, 0 FAIL                             | 24 PASS, 0 FAIL                             | 24 PASS, 0 FAIL                             |
-| Phase 13E edge/error checks (3 per browser)   | 3 PASS                                      | 3 PASS                                      | 3 PASS                                      |
-| Phase 13F local pairs (60 per browser)        | 60 PASS, 0 FAIL                             | 60 PASS, 0 FAIL                             | 55 PASS, 5 UNSUPPORTED                      |
-| Phase 13F edge/error checks (12 per browser)  | 12 PASS                                     | 12 PASS                                     | 12 PASS                                     |
-| Phase 13G local pairs (32 per browser)        | 32 PASS, 0 FAIL                             | 32 PASS, 0 FAIL                             | 6 PASS, 26 UNSUPPORTED                      |
-| Phase 13H local pairs (23 per browser)        | 23 PASS, 0 FAIL                             | 23 PASS, 0 FAIL                             | 1 PASS, 22 UNSUPPORTED                      |
-| All local matrix pairs (160 per browser)      | 157 PASS, 3 DISABLED                        | 157 PASS, 3 DISABLED                        | 104 PASS, 53 UNSUPPORTED, 3 DISABLED        |
-| All production matrix pairs (160 per browser) | 14 PASS, 4 FAIL, 139 UNVERIFIED, 3 DISABLED | 14 PASS, 4 FAIL, 139 UNVERIFIED, 3 DISABLED | 14 PASS, 4 FAIL, 139 UNVERIFIED, 3 DISABLED |
+| Scope                                         | Chromium             | Firefox              | WebKit                               |
+| --------------------------------------------- | -------------------- | -------------------- | ------------------------------------ |
+| Phase 13E local pairs (24 per browser)        | 24 PASS, 0 FAIL      | 24 PASS, 0 FAIL      | 24 PASS, 0 FAIL                      |
+| Phase 13E edge/error checks (3 per browser)   | 3 PASS               | 3 PASS               | 3 PASS                               |
+| Phase 13F local pairs (60 per browser)        | 60 PASS, 0 FAIL      | 60 PASS, 0 FAIL      | 55 PASS, 5 UNSUPPORTED               |
+| Phase 13F edge/error checks (12 per browser)  | 12 PASS              | 12 PASS              | 12 PASS                              |
+| Phase 13G local pairs (32 per browser)        | 32 PASS, 0 FAIL      | 32 PASS, 0 FAIL      | 6 PASS, 26 UNSUPPORTED               |
+| Phase 13H local pairs (23 per browser)        | 23 PASS, 0 FAIL      | 23 PASS, 0 FAIL      | 1 PASS, 22 UNSUPPORTED               |
+| All local matrix pairs (160 per browser)      | 157 PASS, 3 DISABLED | 157 PASS, 3 DISABLED | 104 PASS, 53 UNSUPPORTED, 3 DISABLED |
+| All production matrix pairs (160 per browser) | 157 PASS, 3 DISABLED | 157 PASS, 3 DISABLED | 104 PASS, 53 UNSUPPORTED, 3 DISABLED |
 
-Production is `UNVERIFIED` for every Phase 13E, 13F, 13G, and 13H pair because the verified fixes have not been deployed. The 4 retained production failures are pre-Phase-13E entries (`SVG → PNG`, `WAV → MP3`, `WAV → OGG`, and `TAR → ZIP`) and were not part of this phase's rerun.
+Phase 14B verified the deployed v1.0.1 build on https://prismex.pages.dev (commit 9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c). Production now matches the local reliability outcome: Chromium/Firefox 157 PASS + 3 DISABLED; WebKit 104 PASS + 53 UNSUPPORTED + 3 DISABLED. The four historical production failures (`SVG -> PNG`, `WAV -> MP3`, `WAV -> OGG`, `TAR -> ZIP`) pass in all three browsers with validated downloads. WebKit UNSUPPORTED entries are browser capability limits confirmed by runtime gating, not conversion defects.
 
 The 3 disabled pairs are not selectable in the UI and are recorded as DISABLED, not FAIL. The 5 WebKit image UNSUPPORTED entries are AVIF inputs: Playwright's WebKit build cannot decode AVIF in this environment, while Chromium and Firefox decode and convert the same file. Phase 13G contributes 26 WebKit video UNSUPPORTED entries: 20 audio-extraction pairs have no audio decoder, and 6 transcode-only pairs have no video encoder. Phase 13H contributes 22 WebKit audio UNSUPPORTED entries because the same Playwright build has no AudioContext/decodeAudioData; WAV → AIFF still passes through the local PCM path. All UNSUPPORTED pairs are hidden or rejected by runtime capability detection rather than being allowed to fail.
 
@@ -27,30 +27,30 @@ The 3 disabled pairs are not selectable in the UI and are recorded as DISABLED, 
 
 | Category     | Pair        | Chromium | Firefox | WebKit | Production |
 | ------------ | ----------- | -------- | ------- | ------ | ---------- |
-| Documents    | TXT → MD    | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | TXT → HTML  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | TXT → PDF   | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | TXT → DOCX  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | MD → TXT    | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | MD → HTML   | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | MD → PDF    | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | MD → DOCX   | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | HTML → TXT  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | HTML → MD   | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | DOCX → TXT  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | DOCX → HTML | PASS     | PASS    | PASS   | UNVERIFIED |
-| Documents    | PDF → TXT   | PASS     | PASS    | PASS   | UNVERIFIED |
-| Spreadsheets | CSV → XLSX  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Spreadsheets | TSV → XLSX  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Spreadsheets | JSON → XLSX | PASS     | PASS    | PASS   | UNVERIFIED |
-| Spreadsheets | XLSX → CSV  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Spreadsheets | XLSX → TSV  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Spreadsheets | XLSX → JSON | PASS     | PASS    | PASS   | UNVERIFIED |
-| Ebooks       | EPUB → TXT  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Ebooks       | EPUB → HTML | PASS     | PASS    | PASS   | UNVERIFIED |
-| Ebooks       | TXT → EPUB  | PASS     | PASS    | PASS   | UNVERIFIED |
-| Ebooks       | MD → EPUB   | PASS     | PASS    | PASS   | UNVERIFIED |
-| Ebooks       | HTML → EPUB | PASS     | PASS    | PASS   | UNVERIFIED |
+| Documents    | TXT → MD    | PASS     | PASS    | PASS   | PASS       |
+| Documents    | TXT → HTML  | PASS     | PASS    | PASS   | PASS       |
+| Documents    | TXT → PDF   | PASS     | PASS    | PASS   | PASS       |
+| Documents    | TXT → DOCX  | PASS     | PASS    | PASS   | PASS       |
+| Documents    | MD → TXT    | PASS     | PASS    | PASS   | PASS       |
+| Documents    | MD → HTML   | PASS     | PASS    | PASS   | PASS       |
+| Documents    | MD → PDF    | PASS     | PASS    | PASS   | PASS       |
+| Documents    | MD → DOCX   | PASS     | PASS    | PASS   | PASS       |
+| Documents    | HTML → TXT  | PASS     | PASS    | PASS   | PASS       |
+| Documents    | HTML → MD   | PASS     | PASS    | PASS   | PASS       |
+| Documents    | DOCX → TXT  | PASS     | PASS    | PASS   | PASS       |
+| Documents    | DOCX → HTML | PASS     | PASS    | PASS   | PASS       |
+| Documents    | PDF → TXT   | PASS     | PASS    | PASS   | PASS       |
+| Spreadsheets | CSV → XLSX  | PASS     | PASS    | PASS   | PASS       |
+| Spreadsheets | TSV → XLSX  | PASS     | PASS    | PASS   | PASS       |
+| Spreadsheets | JSON → XLSX | PASS     | PASS    | PASS   | PASS       |
+| Spreadsheets | XLSX → CSV  | PASS     | PASS    | PASS   | PASS       |
+| Spreadsheets | XLSX → TSV  | PASS     | PASS    | PASS   | PASS       |
+| Spreadsheets | XLSX → JSON | PASS     | PASS    | PASS   | PASS       |
+| Ebooks       | EPUB → TXT  | PASS     | PASS    | PASS   | PASS       |
+| Ebooks       | EPUB → HTML | PASS     | PASS    | PASS   | PASS       |
+| Ebooks       | TXT → EPUB  | PASS     | PASS    | PASS   | PASS       |
+| Ebooks       | MD → EPUB   | PASS     | PASS    | PASS   | PASS       |
+| Ebooks       | HTML → EPUB | PASS     | PASS    | PASS   | PASS       |
 
 ### What Was Validated
 
@@ -73,68 +73,68 @@ These are PASS because the UI displayed the explicit engine error and did not of
 
 All 60 remaining image, structured-data, archive, and font pairs were executed in Chromium, Firefox, and WebKit. Outputs were parsed independently instead of trusting the converter's success status.
 
-| Category | Pair        | Chromium | Firefox | WebKit      | Production |
-| -------- | ----------- | -------- | ------- | ----------- | ---------- |
-| Images   | JPG → PNG   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | JPG → WEBP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | JPG → BMP   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | JPG → ICO   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | WEBP → PNG  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | WEBP → JPG  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | WEBP → BMP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | WEBP → ICO  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | AVIF → PNG  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Images   | AVIF → JPG  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Images   | AVIF → WEBP | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Images   | AVIF → BMP  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Images   | AVIF → ICO  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Images   | BMP → JPG   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | BMP → WEBP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | BMP → ICO   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | ICO → PNG   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | ICO → JPG   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | ICO → WEBP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | ICO → BMP   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | GIF → PNG   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | GIF → JPG   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | GIF → WEBP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | GIF → BMP   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | GIF → ICO   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | SVG → JPG   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | SVG → WEBP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | SVG → BMP   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Images   | SVG → ICO   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | JSON → TSV  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | CSV → TSV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | CSV → XML   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | CSV → YAML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | CSV → TOML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TSV → JSON  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TSV → CSV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TSV → XML   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TSV → YAML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TSV → TOML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | XML → JSON  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | XML → CSV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | XML → TSV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | XML → YAML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | XML → TOML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | YAML → JSON | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | YAML → CSV  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | YAML → TSV  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | YAML → XML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | YAML → TOML | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TOML → JSON | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TOML → CSV  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TOML → TSV  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TOML → XML  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Data     | TOML → YAML | PASS     | PASS    | PASS        | UNVERIFIED |
-| Archives | GZIP → ZIP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Archives | GZIP → TAR  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Archives | TAR → GZIP  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Fonts    | OTF → WOFF  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Fonts    | WOFF → TTF  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Fonts    | WOFF → OTF  | PASS     | PASS    | PASS        | UNVERIFIED |
+| Category | Pair        | Chromium | Firefox | WebKit      | Production                  |
+| -------- | ----------- | -------- | ------- | ----------- | --------------------------- |
+| Images   | JPG → PNG   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | JPG → WEBP  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | JPG → BMP   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | JPG → ICO   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | WEBP → PNG  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | WEBP → JPG  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | WEBP → BMP  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | WEBP → ICO  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | AVIF → PNG  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Images   | AVIF → JPG  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Images   | AVIF → WEBP | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Images   | AVIF → BMP  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Images   | AVIF → ICO  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Images   | BMP → JPG   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | BMP → WEBP  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | BMP → ICO   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | ICO → PNG   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | ICO → JPG   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | ICO → WEBP  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | ICO → BMP   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | GIF → PNG   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | GIF → JPG   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | GIF → WEBP  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | GIF → BMP   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | GIF → ICO   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | SVG → JPG   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | SVG → WEBP  | PASS     | PASS    | PASS        | PASS                        |
+| Images   | SVG → BMP   | PASS     | PASS    | PASS        | PASS                        |
+| Images   | SVG → ICO   | PASS     | PASS    | PASS        | PASS                        |
+| Data     | JSON → TSV  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | CSV → TSV   | PASS     | PASS    | PASS        | PASS                        |
+| Data     | CSV → XML   | PASS     | PASS    | PASS        | PASS                        |
+| Data     | CSV → YAML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | CSV → TOML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TSV → JSON  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TSV → CSV   | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TSV → XML   | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TSV → YAML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TSV → TOML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | XML → JSON  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | XML → CSV   | PASS     | PASS    | PASS        | PASS                        |
+| Data     | XML → TSV   | PASS     | PASS    | PASS        | PASS                        |
+| Data     | XML → YAML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | XML → TOML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | YAML → JSON | PASS     | PASS    | PASS        | PASS                        |
+| Data     | YAML → CSV  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | YAML → TSV  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | YAML → XML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | YAML → TOML | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TOML → JSON | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TOML → CSV  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TOML → TSV  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TOML → XML  | PASS     | PASS    | PASS        | PASS                        |
+| Data     | TOML → YAML | PASS     | PASS    | PASS        | PASS                        |
+| Archives | GZIP → ZIP  | PASS     | PASS    | PASS        | PASS                        |
+| Archives | GZIP → TAR  | PASS     | PASS    | PASS        | PASS                        |
+| Archives | TAR → GZIP  | PASS     | PASS    | PASS        | PASS                        |
+| Fonts    | OTF → WOFF  | PASS     | PASS    | PASS        | PASS                        |
+| Fonts    | WOFF → TTF  | PASS     | PASS    | PASS        | PASS                        |
+| Fonts    | WOFF → OTF  | PASS     | PASS    | PASS        | PASS                        |
 
 ### What Was Validated
 
@@ -166,40 +166,40 @@ These are PASS because each conversion either failed with the explicit engine er
 
 All 32 enabled video pairs (4 inputs × 9 outputs, excluding same-format) were executed in Chromium, Firefox, and WebKit. Outputs were parsed independently, then played in Chromium/Firefox where the browser supports the format.
 
-| Category | Pair        | Chromium | Firefox | WebKit      | Production |
-| -------- | ----------- | -------- | ------- | ----------- | ---------- |
-| Video    | MP4 → MOV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Video    | MP4 → WEBM  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MP4 → MKV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Video    | MP4 → WAV   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MP4 → AIFF  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MP4 → MP3   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MP4 → FLAC  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MP4 → OGG   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MOV → MP4   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Video    | MOV → WEBM  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MOV → MKV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Video    | MOV → WAV   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MOV → AIFF  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MOV → MP3   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MOV → FLAC  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MOV → OGG   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → MP4  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → MOV  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → MKV  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → WAV  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → AIFF | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → MP3  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → FLAC | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | WEBM → OGG  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MKV → MP4   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Video    | MKV → MOV   | PASS     | PASS    | PASS        | UNVERIFIED |
-| Video    | MKV → WEBM  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MKV → WAV   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MKV → AIFF  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MKV → MP3   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MKV → FLAC  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Video    | MKV → OGG   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
+| Category | Pair        | Chromium | Firefox | WebKit      | Production                  |
+| -------- | ----------- | -------- | ------- | ----------- | --------------------------- |
+| Video    | MP4 → MOV   | PASS     | PASS    | PASS        | PASS                        |
+| Video    | MP4 → WEBM  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MP4 → MKV   | PASS     | PASS    | PASS        | PASS                        |
+| Video    | MP4 → WAV   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MP4 → AIFF  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MP4 → MP3   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MP4 → FLAC  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MP4 → OGG   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MOV → MP4   | PASS     | PASS    | PASS        | PASS                        |
+| Video    | MOV → WEBM  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MOV → MKV   | PASS     | PASS    | PASS        | PASS                        |
+| Video    | MOV → WAV   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MOV → AIFF  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MOV → MP3   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MOV → FLAC  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MOV → OGG   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → MP4  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → MOV  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → MKV  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → WAV  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → AIFF | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → MP3  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → FLAC | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | WEBM → OGG  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MKV → MP4   | PASS     | PASS    | PASS        | PASS                        |
+| Video    | MKV → MOV   | PASS     | PASS    | PASS        | PASS                        |
+| Video    | MKV → WEBM  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MKV → WAV   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MKV → AIFF  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MKV → MP3   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MKV → FLAC  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Video    | MKV → OGG   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
 
 ### What Was Validated
 
@@ -215,37 +215,37 @@ All 32 enabled video pairs (4 inputs × 9 outputs, excluding same-format) were e
 - Playwright's WebKit build on Windows exposes neither WebCodecs (`VideoEncoder`/`AudioEncoder`) nor an audio decoder, and cannot play the tested H.264/AAC files. It therefore converts only six H.264/AAC remux pairs (`MP4 ↔ MOV`, `MP4 → MKV`, `MOV → MKV`, `MKV → MP4/MOV`) and returns `UNSUPPORTED` for 26 pairs. WebKit outputs are validated structurally; playback is recorded as unavailable rather than claimed.
 - Firefox has no AAC encoder in this environment, so `WEBM → MP4/MOV` keeps Opus audio inside the ISO BMFF container while transcoding VP8 video to H.264. Chromium produces H.264/AAC for the same pairs.
 - AIFF output is structurally valid PCM, but neither Chromium nor Firefox implements AIFF playback, so it is validated without a playback assertion.
-- Production video entries are `UNVERIFIED` because no deployment was performed.
+- Production video entries were verified on the live v1.0.1 deployment in Phase 14B; WebKit rows remain `UNSUPPORTED` only where the browser lacks WebCodecs/audio decode capabilities.
 
 ## Phase 13H Local Results
 
 All 23 newly covered audio pairs were executed in Chromium, Firefox, and WebKit. The existing `WAV → MP3`, `WAV → FLAC`, and `WAV → OGG` rows remain in the retained table below.
 
-| Category | Pair        | Chromium | Firefox | WebKit      | Production |
-| -------- | ----------- | -------- | ------- | ----------- | ---------- |
-| Audio    | WAV → AIFF  | PASS     | PASS    | PASS        | UNVERIFIED |
-| Audio    | MP3 → AIFF  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | MP3 → WAV   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | MP3 → FLAC  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | MP3 → OGG   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | FLAC → AIFF | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | FLAC → WAV  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | FLAC → MP3  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | FLAC → OGG  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | OGG → AIFF  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | OGG → WAV   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | OGG → MP3   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | OGG → FLAC  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | M4A → AIFF  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | M4A → WAV   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | M4A → MP3   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | M4A → FLAC  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | M4A → OGG   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | AAC → AIFF  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | AAC → WAV   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | AAC → MP3   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | AAC → FLAC  | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
-| Audio    | AAC → OGG   | PASS     | PASS    | UNSUPPORTED | UNVERIFIED |
+| Category | Pair        | Chromium | Firefox | WebKit      | Production                  |
+| -------- | ----------- | -------- | ------- | ----------- | --------------------------- |
+| Audio    | WAV → AIFF  | PASS     | PASS    | PASS        | PASS                        |
+| Audio    | MP3 → AIFF  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | MP3 → WAV   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | MP3 → FLAC  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | MP3 → OGG   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | FLAC → AIFF | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | FLAC → WAV  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | FLAC → MP3  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | FLAC → OGG  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | OGG → AIFF  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | OGG → WAV   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | OGG → MP3   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | OGG → FLAC  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | M4A → AIFF  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | M4A → WAV   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | M4A → MP3   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | M4A → FLAC  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | M4A → OGG   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | AAC → AIFF  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | AAC → WAV   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | AAC → MP3   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | AAC → FLAC  | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
+| Audio    | AAC → OGG   | PASS     | PASS    | UNSUPPORTED | C:PASS F:PASS W:UNSUPPORTED |
 
 ### What Was Validated
 
@@ -272,25 +272,25 @@ Statuses below are retained from the existing matrix data. Browser columns are s
 
 | Category | Pair        | Chromium Local | Firefox Local | WebKit Local | Chromium Prod | Firefox Prod | WebKit Prod | Note                                                                                                   |
 | -------- | ----------- | -------------- | ------------- | ------------ | ------------- | ------------ | ----------- | ------------------------------------------------------------------------------------------------------ |
-| Images   | PNG → WEBP  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Images   | PNG → JPG   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Images   | PNG → BMP   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Images   | PNG → ICO   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Images   | BMP → PNG   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Images   | SVG → PNG   | PASS           | PASS          | PASS         | FAIL          | FAIL         | FAIL        | Production probe: source image could not be decoded.                                                   |
+| Images   | PNG → WEBP  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Images   | PNG → JPG   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Images   | PNG → BMP   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Images   | PNG → ICO   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Images   | BMP → PNG   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Images   | SVG → PNG   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
 | Images   | PNG → AVIF  | DISABLED       | DISABLED      | DISABLED     | DISABLED      | DISABLED     | DISABLED    | No tested browser provides a canvas AVIF encoder; the pair is not selectable.                          |
-| Data     | JSON → CSV  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Data     | JSON → YAML | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Data     | JSON → TOML | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Data     | JSON → XML  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Data     | CSV → JSON  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Audio    | WAV → MP3   | PASS           | PASS          | PASS         | FAIL          | FAIL         | FAIL        | Production CSP blocks the WASM fetch; retained Phase 13D evidence.                                     |
-| Audio    | WAV → FLAC  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Audio    | WAV → OGG   | PASS           | PASS          | PASS         | FAIL          | FAIL         | FAIL        | Production CSP blocks the WASM fetch; retained Phase 13D evidence.                                     |
-| Archives | ZIP → TAR   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Archives | ZIP → GZIP  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
-| Archives | TAR → ZIP   | PASS           | PASS          | PASS         | FAIL          | FAIL         | FAIL        | Production probe used the old short signature slice; local fix retained from Phase 13B.                |
-| Fonts    | TTF → WOFF  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | —                                                                                                      |
+| Data     | JSON → CSV  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Data     | JSON → YAML | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Data     | JSON → TOML | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Data     | JSON → XML  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Data     | CSV → JSON  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Audio    | WAV → MP3   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Audio    | WAV → FLAC  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Audio    | WAV → OGG   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Archives | ZIP → TAR   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Archives | ZIP → GZIP  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Archives | TAR → ZIP   | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
+| Fonts    | TTF → WOFF  | PASS           | PASS          | PASS         | PASS          | PASS         | PASS        | Phase 14B live production PASS.                                                                        |
 | Fonts    | TTF → WOFF2 | DISABLED       | DISABLED      | DISABLED     | DISABLED      | DISABLED     | DISABLED    | WOFF2 encoding requires dynamic code generation blocked by production CSP; the pair is not selectable. |
 | Fonts    | TTF → OTF   | DISABLED       | DISABLED      | DISABLED     | DISABLED      | DISABLED     | DISABLED    | Retargeting TrueType outlines to CFF outlines is not implemented; the pair is not selectable.          |
 
@@ -307,7 +307,7 @@ Statuses below are retained from the existing matrix data. Browser columns are s
 - Archive GZIP output always contains a TAR payload and is therefore named `*.tar.gz`. The adapter does not claim plain single-file `.gz` compression.
 - Video output codecs depend on the browser. MP4/MOV outputs request H.264 video and AAC audio when the browser can encode AAC; Firefox keeps Opus audio in ISO BMFF because it has no AAC encoder. WebM outputs request VP9/Opus. WebKit in this Playwright build has no WebCodecs encoders or audio decoder, so only H.264/AAC remux pairs pass; all transcode and audio-extraction pairs are `UNSUPPORTED`.
 - WebKit outputs are structurally validated but cannot be played back in this Playwright build, which lacks the tested media codecs. AIFF output is similarly validated as PCM but is not playable in Chromium or Firefox.
-- Production entries for Phase 13E, Phase 13F, Phase 13G, and Phase 13H remain `UNVERIFIED` because no push or deployment was performed.
+- Production entries for Phase 13E, Phase 13F, Phase 13G, and Phase 13H were verified on the live v1.0.1 deployment in Phase 14B (see Phase 14B section/report).
 
 ## Reproduction
 

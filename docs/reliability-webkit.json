@@ -272,8 +272,16 @@
     "to": "PNG",
     "browser": "webkit",
     "target": "production",
-    "status": "FAIL",
-    "error": "114 B · Cannot decode the data in the argument to createImageBitmap"
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "width": 8,
+      "height": 8,
+      "kind": "png"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -290,8 +298,11 @@
     "to": "MD",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -299,8 +310,11 @@
     "to": "HTML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -308,8 +322,11 @@
     "to": "PDF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -317,8 +334,11 @@
     "to": "DOCX",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -326,8 +346,11 @@
     "to": "HTML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -335,8 +358,11 @@
     "to": "TXT",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Spreadsheets",
@@ -344,8 +370,11 @@
     "to": "XLSX",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -393,8 +422,16 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "FAIL",
-    "error": "4.3 KB · Load failed"
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "audioTracks": 1,
+      "videoTracks": 0,
+      "kind": "mp3"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Audio",
@@ -410,8 +447,16 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "FAIL",
-    "error": "4.3 KB · Load failed"
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "audioTracks": 1,
+      "videoTracks": 0,
+      "kind": "ogg"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Archives",
@@ -435,8 +480,14 @@
     "to": "ZIP",
     "browser": "webkit",
     "target": "production",
-    "status": "FAIL",
-    "error": "1 file(s) rejected: File \"test.tar\" does not have a valid TAR signature."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "kind": "zip"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Fonts",
@@ -478,8 +529,11 @@
     "to": "HTML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -495,8 +549,11 @@
     "to": "TXT",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -512,8 +569,11 @@
     "to": "MD",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -529,8 +589,11 @@
     "to": "DOCX",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -546,8 +609,11 @@
     "to": "PDF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -563,8 +629,11 @@
     "to": "TXT",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Documents",
@@ -580,8 +649,11 @@
     "to": "TXT",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Ebooks",
@@ -597,8 +669,11 @@
     "to": "HTML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Ebooks",
@@ -614,8 +689,11 @@
     "to": "TXT",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Ebooks",
@@ -631,8 +709,11 @@
     "to": "EPUB",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Ebooks",
@@ -648,8 +729,11 @@
     "to": "EPUB",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Ebooks",
@@ -665,8 +749,11 @@
     "to": "EPUB",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Spreadsheets",
@@ -682,8 +769,11 @@
     "to": "XLSX",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Spreadsheets",
@@ -699,8 +789,11 @@
     "to": "XLSX",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Spreadsheets",
@@ -716,8 +809,11 @@
     "to": "CSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Spreadsheets",
@@ -733,8 +829,11 @@
     "to": "JSON",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Spreadsheets",
@@ -750,8 +849,11 @@
     "to": "TSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13E verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Archives",
@@ -767,8 +869,11 @@
     "to": "TAR",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Archives",
@@ -784,8 +889,11 @@
     "to": "ZIP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Archives",
@@ -801,8 +909,11 @@
     "to": "GZIP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -818,8 +929,11 @@
     "to": "TOML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -835,8 +949,11 @@
     "to": "TSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -852,8 +969,11 @@
     "to": "XML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -869,8 +989,11 @@
     "to": "YAML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -886,8 +1009,11 @@
     "to": "TSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -903,8 +1029,11 @@
     "to": "CSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -920,8 +1049,11 @@
     "to": "JSON",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -937,8 +1069,11 @@
     "to": "TSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -954,8 +1089,11 @@
     "to": "XML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -971,8 +1109,11 @@
     "to": "YAML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -988,8 +1129,11 @@
     "to": "CSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1005,8 +1149,11 @@
     "to": "JSON",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1022,8 +1169,11 @@
     "to": "TOML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1039,8 +1189,11 @@
     "to": "XML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1056,8 +1209,11 @@
     "to": "YAML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1073,8 +1229,11 @@
     "to": "CSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1090,8 +1249,11 @@
     "to": "JSON",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1107,8 +1269,11 @@
     "to": "TOML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1124,8 +1289,11 @@
     "to": "TSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1141,8 +1309,11 @@
     "to": "YAML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1158,8 +1329,11 @@
     "to": "CSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1175,8 +1349,11 @@
     "to": "JSON",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1192,8 +1369,11 @@
     "to": "TOML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1209,8 +1389,11 @@
     "to": "TSV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Data",
@@ -1226,8 +1409,11 @@
     "to": "XML",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Fonts",
@@ -1243,8 +1429,11 @@
     "to": "WOFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Fonts",
@@ -1260,8 +1449,11 @@
     "to": "OTF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Fonts",
@@ -1277,8 +1469,11 @@
     "to": "TTF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1295,8 +1490,11 @@
     "to": "BMP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Images",
@@ -1313,8 +1511,11 @@
     "to": "ICO",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Images",
@@ -1331,8 +1532,11 @@
     "to": "JPG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Images",
@@ -1349,8 +1553,11 @@
     "to": "PNG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Images",
@@ -1367,8 +1574,11 @@
     "to": "WEBP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser cannot decode AVIF input; Chromium and Firefox can.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Images",
@@ -1384,8 +1594,11 @@
     "to": "ICO",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1401,8 +1614,11 @@
     "to": "JPG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1418,8 +1634,11 @@
     "to": "WEBP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1435,8 +1654,11 @@
     "to": "BMP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1452,8 +1674,11 @@
     "to": "ICO",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1469,8 +1694,11 @@
     "to": "JPG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1486,8 +1714,11 @@
     "to": "PNG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1503,8 +1734,11 @@
     "to": "WEBP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1520,8 +1754,11 @@
     "to": "BMP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1537,8 +1774,11 @@
     "to": "JPG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1554,8 +1794,11 @@
     "to": "PNG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1571,8 +1814,11 @@
     "to": "WEBP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1588,8 +1834,11 @@
     "to": "BMP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1605,8 +1854,11 @@
     "to": "ICO",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1622,8 +1874,11 @@
     "to": "PNG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1639,8 +1894,11 @@
     "to": "WEBP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1656,8 +1914,11 @@
     "to": "BMP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1673,8 +1934,11 @@
     "to": "ICO",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1690,8 +1954,11 @@
     "to": "JPG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1707,8 +1974,11 @@
     "to": "WEBP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1724,8 +1994,11 @@
     "to": "BMP",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1741,8 +2014,11 @@
     "to": "ICO",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1758,8 +2034,11 @@
     "to": "JPG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Images",
@@ -1775,8 +2054,11 @@
     "to": "PNG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13F verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Video",
@@ -1794,8 +2076,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> AIFF; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1813,8 +2098,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> FLAC; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1831,8 +2119,18 @@
     "to": "MOV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "container": "isobmff",
+      "durationSec": 2.005,
+      "videoTracks": 1,
+      "audioTracks": 1,
+      "playback": "unsupported"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Video",
@@ -1850,8 +2148,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> MP3; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1868,8 +2169,18 @@
     "to": "MP4",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "container": "isobmff",
+      "durationSec": 2.005,
+      "videoTracks": 1,
+      "audioTracks": 1,
+      "playback": "unsupported"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Video",
@@ -1887,8 +2198,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> OGG; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1906,8 +2220,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> WAV; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1925,8 +2242,11 @@
     "to": "WEBM",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MKV -> WEBM; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1944,8 +2264,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> AIFF; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1963,8 +2286,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> FLAC; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -1981,8 +2307,18 @@
     "to": "MKV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "container": "ebml",
+      "durationSec": 2.005,
+      "videoTracks": 1,
+      "audioTracks": 1,
+      "playback": "unsupported"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Video",
@@ -2000,8 +2336,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> MP3; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2018,8 +2357,18 @@
     "to": "MP4",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "container": "isobmff",
+      "durationSec": 2.0053,
+      "videoTracks": 1,
+      "audioTracks": 1,
+      "playback": "unsupported"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Video",
@@ -2037,8 +2386,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> OGG; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2056,8 +2408,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> WAV; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2075,8 +2430,11 @@
     "to": "WEBM",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MOV -> WEBM; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2094,8 +2452,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> AIFF; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2113,8 +2474,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> FLAC; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2131,8 +2495,18 @@
     "to": "MKV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "container": "ebml",
+      "durationSec": 2.005,
+      "videoTracks": 1,
+      "audioTracks": 1,
+      "playback": "unsupported"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Video",
@@ -2149,8 +2523,18 @@
     "to": "MOV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "container": "isobmff",
+      "durationSec": 2.0053,
+      "videoTracks": 1,
+      "audioTracks": 1,
+      "playback": "unsupported"
+    },
+    "note": "Phase 14B live production verification."
   },
   {
     "category": "Video",
@@ -2168,8 +2552,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> MP3; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2187,8 +2574,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> OGG; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2206,8 +2596,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> WAV; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2225,8 +2618,11 @@
     "to": "WEBM",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer MP4 -> WEBM; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2244,8 +2640,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> AIFF; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2263,8 +2662,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> FLAC; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2282,8 +2684,11 @@
     "to": "MKV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "99.5 KB · Cannot convert WEBM to MKV: the audio track cannot be preserved (undecodable_source_codec).",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2301,8 +2706,11 @@
     "to": "MOV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> MOV; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2320,8 +2728,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> MP3; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2339,8 +2750,11 @@
     "to": "MP4",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> MP4; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2358,8 +2772,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> OGG; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Video",
@@ -2377,8 +2794,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13G verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "This browser does not offer WEBM -> WAV; the required codec capability is unavailable.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2396,8 +2816,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2415,8 +2838,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2434,8 +2860,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2453,8 +2882,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2472,8 +2904,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (AAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2491,8 +2926,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2510,8 +2948,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2529,8 +2970,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2548,8 +2992,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (FLAC). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2567,8 +3014,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2586,8 +3036,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2605,8 +3058,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2624,8 +3080,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2643,8 +3102,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (M4A). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2662,8 +3124,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2681,8 +3146,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2700,8 +3168,11 @@
     "to": "OGG",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2719,8 +3190,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (MP3). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2738,8 +3212,11 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2757,8 +3234,11 @@
     "to": "FLAC",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2776,8 +3256,11 @@
     "to": "MP3",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2795,8 +3278,11 @@
     "to": "WAV",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "UNSUPPORTED",
+    "error": "1 file(s) rejected: This browser cannot decode compressed audio (OGG). Convert WAV files instead.",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev"
   },
   {
     "category": "Audio",
@@ -2820,7 +3306,17 @@
     "to": "AIFF",
     "browser": "webkit",
     "target": "production",
-    "status": "UNVERIFIED",
-    "error": "Not deployed. Phase 13H verification ran against the local CSP server only; production remains unverified."
+    "status": "PASS",
+    "verifiedAt": "2026-12-07",
+    "verifiedCommit": "9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c",
+    "verifiedUrl": "https://prismex.pages.dev",
+    "validation": {
+      "container": "aiff",
+      "durationSec": 2,
+      "channels": 2,
+      "sampleRate": 48000,
+      "playback": "unsupported"
+    },
+    "note": "Phase 14B live production verification."
   }
 ]

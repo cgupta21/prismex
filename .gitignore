@@ -10,3 +10,6 @@ npm-debug.log*
 Thumbs.db
 *.tmp
 *.temp
+
+# Local Phase 14B scratch evidence
+test-results.phase14b-*/
