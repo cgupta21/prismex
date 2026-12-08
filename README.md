@@ -2,7 +2,7 @@
 
 PRISMEX is a local-first file converter frontend in the Gravipress tools ecosystem, built with React, TypeScript, and Vite.
 
-> **Current Status (Phase 13H):** The conversion engine, batch workflow, offline PWA, and browser reliability matrix are implemented. All processing runs locally in the browser; no files are uploaded to a server. Phase 13H completed the final integrated reliability gate and reclassified the three unimplemented pairs as disabled.
+> **Current Status (Phase 15C, v1.0.2):** The conversion engine, batch workflow, offline PWA, and browser reliability matrix are implemented. All processing runs locally in the browser; no files are uploaded to a server. v1.0.2 adds layout-preserving `DOCX → PDF` for 158 enabled conversion pairs per browser. DOCX → PDF output is image-based: text is not selectable or searchable, hyperlinks are not clickable, and pagination can differ from Microsoft Word because of font substitution and floating objects.
 
 ## Features
 
@@ -10,6 +10,7 @@ PRISMEX is a local-first file converter frontend in the Gravipress tools ecosyst
 - **Prismatic Transmutation**: Animated geometric prism SVG reacting to the active queue's input/output formats, with `prefers-reduced-motion` support.
 - **Multi-Category Workspace**: Images, Documents, Spreadsheets, Data, Audio, Video, Archives, Fonts, and Ebooks with local file selection, drag-and-drop, per-file output selection, quality controls, and metadata handling.
 - **Runtime Capability Gating**: The UI probes AVIF decoding, compressed audio decoding, and WebCodecs encoders at startup. Conversions the current browser cannot perform are hidden or rejected with a specific message instead of failing during conversion.
+- **Layout-Preserving DOCX → PDF**: Renders DOCX locally with `docx-preview`, honors `w:pgSz`/`w:pgMar`, paginates long content, keeps headers/footers, and supports mixed portrait/landscape sections. Output pages are rasterized.
 - **Batch Processing & Offline PWA**: Batch ZIP download, individual downloads, cancellation, settings-change invalidation, versioned service-worker caches, and offline conversion from cached application and codec assets.
 - **More Tools Menu**: Links to [Gravipress](https://gravipress.pages.dev/) and marks Prismex as the current application.
 

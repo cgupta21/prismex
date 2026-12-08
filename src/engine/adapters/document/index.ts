@@ -18,6 +18,7 @@ const PAIRS: Array<[string, string]> = [
   ['HTML', 'MD'],
   ['DOCX', 'TXT'],
   ['DOCX', 'HTML'],
+  ['DOCX', 'PDF'],
   ['PDF', 'TXT'],
 ];
 

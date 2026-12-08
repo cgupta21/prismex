@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.2] - 2026-12-08
+
+### Added
+
+- **Phase 15B.2 DOCX -> PDF**: Enabled `DOCX -> PDF` using local `docx-preview` layout rendering, `html2canvas` page rasterization, and `jspdf` assembly. The adapter reads `w:pgSz`/`w:pgMar`, preserves A4/Letter and portrait/landscape geometry, paginates long paragraphs and tables at line/row boundaries, honors explicit page breaks, and re-applies headers/footers plus `Page N of M` footers. The enabled matrix now contains 158 pairs per browser (Documents 14).
+
+### Limitations
+
+- DOCX -> PDF output is rasterized: text is not selectable/searchable, hyperlinks are not clickable, and exact Word pagination can differ because of font substitution, line breaking, and floating objects. PAGE/NUMPAGES fields are updated from cached field text only when the header/footer uses a standard `Page X of Y` layout.
+
 ## [1.0.1] - 2026-12-07
 
 ### Added

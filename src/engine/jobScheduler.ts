@@ -21,6 +21,7 @@ export interface SchedulerCallbacks {
 const HEAVYWEIGHT_ADAPTERS = new Set([
   'mediabunny-webcodecs-video',
   'web-audio-pcm-adapter',
+  'document-conversion-adapter',
 ]);
 
 function isConversionError(value: unknown): value is ConversionError {

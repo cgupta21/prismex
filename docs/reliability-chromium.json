@@ -538,6 +538,24 @@
   {
     "category": "Documents",
     "from": "DOCX",
+    "to": "PDF",
+    "browser": "chromium",
+    "target": "local",
+    "status": "PASS",
+    "note": "Phase 15B.2 local verification with PDF.js page geometry checks."
+  },
+  {
+    "category": "Documents",
+    "from": "DOCX",
+    "to": "PDF",
+    "browser": "chromium",
+    "target": "production",
+    "status": "UNVERIFIED",
+    "note": "Pending Phase 15C live deployment verification."
+  },
+  {
+    "category": "Documents",
+    "from": "DOCX",
     "to": "TXT",
     "browser": "chromium",
     "target": "local",

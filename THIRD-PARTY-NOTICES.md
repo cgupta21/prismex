@@ -7,6 +7,9 @@ PRISMEX bundles or lazy-loads the following open-source libraries locally (zero 
 | `react` / `react-dom` | 19.3.1  | MIT        | UI rendering                                   | https://github.com/facebook/react               |
 | `fflate`              | 0.8.3   | MIT        | ZIP, GZIP, and zlib compression/decompression  | https://github.com/101arrowz/fflate             |
 | `pdfjs-dist`          | 6.5.438 | Apache-2.0 | Local PDF text extraction                      | https://github.com/mozilla/pdf.js               |
+| `docx-preview`        | 0.3.7   | Apache-2.0 | DOCX layout rendering for DOCX → PDF           | https://github.com/VolodymyrBaydalka/docxjs     |
+| `html2canvas`         | 1.4.1   | MIT        | Rasterizing rendered document pages            | https://github.com/niklasvh/html2canvas         |
+| `jspdf`               | 4.2.1   | MIT        | Client-side PDF assembly                       | https://github.com/parallax/jsPDF               |
 | `wasm-media-encoders` | 0.7.0   | MIT        | MP3 and OGG Vorbis WASM encoder wrapper        | https://github.com/arseneyr/wasm-media-encoders |
 | `mediabunny`          | 1.66.5  | MPL-2.0    | WebCodecs media container muxing/transcoding   | https://github.com/Vanilagy/mediabunny          |
 | `wawoff2`             | 2.0.1   | MIT        | WOFF2 WASM wrapper (WOFF2 conversion disabled) | https://github.com/fontello/wawoff2             |

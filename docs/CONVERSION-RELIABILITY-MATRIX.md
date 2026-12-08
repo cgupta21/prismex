@@ -1,25 +1,28 @@
 # PRISMEX Conversion Reliability Matrix
 
-Updated by Phase 14B. Local Phase 13E/13F/13G/13H evidence remains unchanged. Phase 14B reran the priority historically failing pairs and the full Phase 13E/13F/13G/13H conversion matrices plus integration/app checks against the live production deployment at `https://prismex.pages.dev` (commit `9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c`). Downloaded outputs were validated with the same container parsers/validators used for local verification.
+Updated by Phase 15B.2. Local Phase 13E/13F/13G/13H evidence remains unchanged. Phase 14B reran the priority historically failing pairs and the full Phase 13E/13F/13G/13H conversion matrices plus integration/app checks against the live production deployment at `https://prismex.pages.dev` (commit `9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c`). Downloaded outputs were validated with the same container parsers/validators used for local verification. Phase 15B.2 adds local `DOCX → PDF` verification; it did not deploy.
 
 Phase 13H adds the missing `WAV → AIFF` pair and all 22 compressed-audio input pairs. It also reclassifies the three unimplemented pairs (`PNG → AVIF`, `TTF → WOFF2`, `TTF → OTF`) from `FAIL` to `DISABLED`. No production deployment was performed.
 
-The enabled matrix contains 157 pairs per browser: Audio 26, Images 35, Video 32, Documents 13, Ebooks 5, Spreadsheets 6, Data 30, Archives 6, and Fonts 4. The JSON reliability files retain 160 local rows and 160 production rows per browser because the three disabled pairs are recorded explicitly.
+Phase 15B.2 enables `DOCX → PDF`. The adapter reads `w:pgSz`/`w:pgMar`, preserves A4/Letter/landscape page geometry, paginates flow content at text-line and table-row boundaries, honors explicit page breaks, and assembles locally rasterized PDF pages. No production deployment was performed in Phase 15B.2, so this pair is verified locally only.
+
+The enabled matrix contains 158 pairs per browser: Audio 26, Images 35, Video 32, Documents 14, Ebooks 5, Spreadsheets 6, Data 30, Archives 6, and Fonts 4. The JSON reliability files now contain 161 local rows and 161 production rows per browser: the local `DOCX → PDF` row is PASS, and its production row remains UNVERIFIED until live deployment verification.
 
 ## Current Summary
 
-| Scope                                         | Chromium             | Firefox              | WebKit                               |
-| --------------------------------------------- | -------------------- | -------------------- | ------------------------------------ |
-| Phase 13E local pairs (24 per browser)        | 24 PASS, 0 FAIL      | 24 PASS, 0 FAIL      | 24 PASS, 0 FAIL                      |
-| Phase 13E edge/error checks (3 per browser)   | 3 PASS               | 3 PASS               | 3 PASS                               |
-| Phase 13F local pairs (60 per browser)        | 60 PASS, 0 FAIL      | 60 PASS, 0 FAIL      | 55 PASS, 5 UNSUPPORTED               |
-| Phase 13F edge/error checks (12 per browser)  | 12 PASS              | 12 PASS              | 12 PASS                              |
-| Phase 13G local pairs (32 per browser)        | 32 PASS, 0 FAIL      | 32 PASS, 0 FAIL      | 6 PASS, 26 UNSUPPORTED               |
-| Phase 13H local pairs (23 per browser)        | 23 PASS, 0 FAIL      | 23 PASS, 0 FAIL      | 1 PASS, 22 UNSUPPORTED               |
-| All local matrix pairs (160 per browser)      | 157 PASS, 3 DISABLED | 157 PASS, 3 DISABLED | 104 PASS, 53 UNSUPPORTED, 3 DISABLED |
-| All production matrix pairs (160 per browser) | 157 PASS, 3 DISABLED | 157 PASS, 3 DISABLED | 104 PASS, 53 UNSUPPORTED, 3 DISABLED |
+| Scope                                         | Chromium                           | Firefox                            | WebKit                                             |
+| --------------------------------------------- | ---------------------------------- | ---------------------------------- | -------------------------------------------------- |
+| Phase 13E local pairs (24 per browser)        | 24 PASS, 0 FAIL                    | 24 PASS, 0 FAIL                    | 24 PASS, 0 FAIL                                    |
+| Phase 13E edge/error checks (3 per browser)   | 3 PASS                             | 3 PASS                             | 3 PASS                                             |
+| Phase 13F local pairs (60 per browser)        | 60 PASS, 0 FAIL                    | 60 PASS, 0 FAIL                    | 55 PASS, 5 UNSUPPORTED                             |
+| Phase 13F edge/error checks (12 per browser)  | 12 PASS                            | 12 PASS                            | 12 PASS                                            |
+| Phase 13G local pairs (32 per browser)        | 32 PASS, 0 FAIL                    | 32 PASS, 0 FAIL                    | 6 PASS, 26 UNSUPPORTED                             |
+| Phase 13H local pairs (23 per browser)        | 23 PASS, 0 FAIL                    | 23 PASS, 0 FAIL                    | 1 PASS, 22 UNSUPPORTED                             |
+| All local pairs (161 per browser)             | 158 PASS, 3 DISABLED               | 158 PASS, 3 DISABLED               | 105 PASS, 53 UNSUPPORTED, 3 DISABLED               |
+| All production matrix pairs (161 per browser) | 157 PASS, 3 DISABLED, 1 UNVERIFIED | 157 PASS, 3 DISABLED, 1 UNVERIFIED | 104 PASS, 53 UNSUPPORTED, 3 DISABLED, 1 UNVERIFIED |
+| Phase 15B.2 `DOCX → PDF` (1 per browser)      | PASS                               | PASS                               | PASS                                               |
 
-Phase 14B verified the deployed v1.0.1 build on https://prismex.pages.dev (commit 9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c). Production now matches the local reliability outcome: Chromium/Firefox 157 PASS + 3 DISABLED; WebKit 104 PASS + 53 UNSUPPORTED + 3 DISABLED. The four historical production failures (`SVG -> PNG`, `WAV -> MP3`, `WAV -> OGG`, `TAR -> ZIP`) pass in all three browsers with validated downloads. WebKit UNSUPPORTED entries are browser capability limits confirmed by runtime gating, not conversion defects.
+Phase 14B verified the deployed v1.0.1 build on https://prismex.pages.dev (commit 9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c). Production now matches the retained local 13E–13H outcome: Chromium/Firefox 157 PASS + 3 DISABLED; WebKit 104 PASS + 53 UNSUPPORTED + 3 DISABLED. `DOCX → PDF` is a Phase 15B.2 local addition and is not part of the deployed production matrix yet. The four historical production failures (`SVG -> PNG`, `WAV -> MP3`, `WAV -> OGG`, `TAR -> ZIP`) pass in all three browsers with validated downloads. WebKit UNSUPPORTED entries are browser capability limits confirmed by runtime gating, not conversion defects.
 
 The 3 disabled pairs are not selectable in the UI and are recorded as DISABLED, not FAIL. The 5 WebKit image UNSUPPORTED entries are AVIF inputs: Playwright's WebKit build cannot decode AVIF in this environment, while Chromium and Firefox decode and convert the same file. Phase 13G contributes 26 WebKit video UNSUPPORTED entries: 20 audio-extraction pairs have no audio decoder, and 6 transcode-only pairs have no video encoder. Phase 13H contributes 22 WebKit audio UNSUPPORTED entries because the same Playwright build has no AudioContext/decodeAudioData; WAV → AIFF still passes through the local PCM path. All UNSUPPORTED pairs are hidden or rejected by runtime capability detection rather than being allowed to fail.
 
@@ -294,10 +297,35 @@ Statuses below are retained from the existing matrix data. Browser columns are s
 | Fonts    | TTF → WOFF2 | DISABLED       | DISABLED      | DISABLED     | DISABLED      | DISABLED     | DISABLED    | WOFF2 encoding requires dynamic code generation blocked by production CSP; the pair is not selectable. |
 | Fonts    | TTF → OTF   | DISABLED       | DISABLED      | DISABLED     | DISABLED      | DISABLED     | DISABLED    | Retargeting TrueType outlines to CFF outlines is not implemented; the pair is not selectable.          |
 
+## Phase 15B.2 Local Results (`DOCX → PDF`)
+
+Phase 15B.2 fixed DOCX → PDF page geometry and pagination and enabled the pair. The renderer reads `w:pgSz`/`w:pgMar`, keeps A4/Letter/portrait/landscape dimensions, splits oversized paragraphs and tables at line/row boundaries, starts explicit page breaks on new pages, and rasterizes each planned page before assembling the PDF locally.
+
+| Check (per browser)                                   | Chromium                             | Firefox                              | WebKit                               |
+| ----------------------------------------------------- | ------------------------------------ | ------------------------------------ | ------------------------------------ |
+| Simple DOCX without `w:pgSz`                          | PASS, 1 page A4                      | PASS, 1 page A4                      | PASS, 1 page A4                      |
+| Complex report (5 repeated sections)                  | PASS, 4 pages A4                     | PASS, 4 pages A4                     | PASS, 4 pages A4                     |
+| Layout fixture (logo/table/header/footer/breaks)      | PASS, 7 pages                        | PASS, 7 pages                        | PASS, 7 pages                        |
+| Mixed portrait + landscape                            | PASS, 6 A4 portrait + 1 A4 landscape | PASS, 6 A4 portrait + 1 A4 landscape | PASS, 6 A4 portrait + 1 A4 landscape |
+| Long auto-paginated paragraph                         | PASS, 2 pages A4                     | PASS, 2 pages A4                     | PASS, 2 pages A4                     |
+| Batch conversion (2 DOCX files)                       | PASS                                 | PASS                                 | PASS                                 |
+| More than 200 planned pages rejected                  | PASS (`FILE_TOO_LARGE`)              | PASS (`FILE_TOO_LARGE`)              | PASS (`FILE_TOO_LARGE`)              |
+| Remove during render cancels + cleans up              | PASS                                 | PASS                                 | PASS                                 |
+| Malformed DOCX / unsafe XML / altChunk / external rel | PASS, blocked                        | PASS, blocked                        | PASS, blocked                        |
+
+Layout evidence from the deterministic fixture:
+
+- PDF.js read every page independently: pages 1–6 are `595.28 × 841.89 pt` and page 7 is `841.89 × 595.28 pt` (±3 pt). No page exceeded A4, so the previous single `630 × 2598.75 pt` oversized page defect is gone.
+- Each page is backed by one embedded JPEG at `1588 × 2246` (portrait) or `2246 × 1588` (landscape), equivalent to ~192 DPI.
+- Pixel analysis confirmed the red logo on the cover only, bordered and shaded tables, right-aligned header text, centered `Page N of 7` footers, non-white text on every page, and no content touching page edges.
+- Explicit breaks isolate the cover, table, and landscape sections; the long paragraph fills pages 3–5 with clean word boundaries and continues across pages without clipped or duplicated lines.
+- Under the production-equivalent CSP (`http://127.0.0.1:4174`), no external image, font, or hyperlink request was made.
+
 ## Limitations
 
 - PDF export is text-only and limited to WinAnsi characters. Non-WinAnsi input (for example CJK or emoji) is rejected with an explicit error instead of being silently replaced with `?`.
 - PDF, DOCX, HTML, Markdown, and EPUB outputs do not claim full visual formatting preservation. Headings, paragraphs, lists, and chapter order are validated as text/structure where implemented.
+- DOCX → PDF output is rasterized: pages are images, so text is not selectable/searchable, hyperlinks are not clickable, and copy/paste is unavailable. It prioritizes visual fidelity for academic reports, tables, logos, headers/footers, and mixed page orientation; exact Word pagination can still differ because of font substitution, line breaking, and floating objects. PAGE/NUMPAGES fields are updated from cached field text where the header/footer uses a standard `Page X of Y` layout, not by evaluating arbitrary field expressions. Automatic hyphenation is disabled to match Word's default and avoid mid-word page splits.
 - Spreadsheet input must contain a single worksheet. Multi-sheet workbooks are rejected with an explicit error instead of silently dropping sheets.
 - EPUB support extracts readable spine chapters only. DRM and malformed containers are rejected; CSS, images, and fixed-layout rendering are not claimed.
 - AVIF output is disabled: no tested browser provides a canvas AVIF encoder, and the pair is not selectable. Playwright's WebKit build also cannot decode AVIF input, so WebKit AVIF input pairs are `UNSUPPORTED`; Chromium and Firefox PASS.
@@ -310,6 +338,13 @@ Statuses below are retained from the existing matrix data. Browser columns are s
 - Production entries for Phase 13E, Phase 13F, Phase 13G, and Phase 13H were verified on the live v1.0.1 deployment in Phase 14B (see Phase 14B section/report).
 
 ## Reproduction
+
+Phase 15B.2 DOCX → PDF verification (serves the production CSP build on `http://127.0.0.1:4174`):
+
+```powershell
+npm run build
+npx playwright test e2e/phase15a-docx-pdf.spec.ts -c playwright.phase15a.config.ts --reporter=list
+```
 
 ```powershell
 npm run build
