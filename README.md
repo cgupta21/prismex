@@ -28,14 +28,14 @@ npm run test:run     # Run Vitest unit/component tests
 npm run test:e2e     # Run the Playwright application regression
 ```
 
-Browser reliability suites use dedicated Playwright configs (`playwright.phase13e.config.ts` through `playwright.phase13h.config.ts`) and the local CSP server in `scripts/csp-server.cjs`.
+Browser reliability suites use dedicated Playwright configs (`playwright.phase13e.config.ts` through `playwright.phase15a.config.ts`) and the local CSP server in `scripts/csp-server.cjs`.
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [Development Roadmap](docs/DEVELOPMENT-ROADMAP.md)
+- [Conversion Engine](docs/CONVERSION-ENGINE.md)
+- [Development History](docs/DEVELOPMENT-HISTORY.md)
 - [Conversion Reliability Matrix](docs/CONVERSION-RELIABILITY-MATRIX.md)
 - [Format Compatibility](docs/FORMAT-COMPATIBILITY.md)
 - [Security Threat Model](docs/SECURITY-THREAT-MODEL.md)
 - [Third-Party Notices](THIRD-PARTY-NOTICES.md)
-- [Phase 13H Report](docs/PHASE-13H-REPORT.md)
