@@ -1,28 +1,28 @@
 # PRISMEX Conversion Reliability Matrix
 
-Updated by Phase 15B.2. Local Phase 13E/13F/13G/13H evidence remains unchanged. Phase 14B reran the priority historically failing pairs and the full Phase 13E/13F/13G/13H conversion matrices plus integration/app checks against the live production deployment at `https://prismex.pages.dev` (commit `9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c`). Downloaded outputs were validated with the same container parsers/validators used for local verification. Phase 15B.2 adds local `DOCX → PDF` verification; it did not deploy.
+Updated by Phase 15C. Local Phase 13E/13F/13G/13H evidence remains unchanged. Phase 14B reran the priority historically failing pairs and the full Phase 13E/13F/13G/13H conversion matrices plus integration/app checks against the live production deployment at `https://prismex.pages.dev` (commit `9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c`). Downloaded outputs were validated with the same container parsers/validators used for local verification. Phase 15C deployed v1.0.2 (commit `66415c09f8ab1b528c0bbb7ddf8609cdab50730e`) and verified `DOCX → PDF` live in Chromium, Firefox, and WebKit.
 
 Phase 13H adds the missing `WAV → AIFF` pair and all 22 compressed-audio input pairs. It also reclassifies the three unimplemented pairs (`PNG → AVIF`, `TTF → WOFF2`, `TTF → OTF`) from `FAIL` to `DISABLED`. No production deployment was performed.
 
-Phase 15B.2 enables `DOCX → PDF`. The adapter reads `w:pgSz`/`w:pgMar`, preserves A4/Letter/landscape page geometry, paginates flow content at text-line and table-row boundaries, honors explicit page breaks, and assembles locally rasterized PDF pages. No production deployment was performed in Phase 15B.2, so this pair is verified locally only.
+Phase 15B.2 enables `DOCX → PDF`. The adapter reads `w:pgSz`/`w:pgMar`, preserves A4/Letter/landscape page geometry, paginates flow content at text-line and table-row boundaries, honors explicit page breaks, and assembles locally rasterized PDF pages. Phase 15C deployed v1.0.2 and verified the pair live in all three browsers.
 
-The enabled matrix contains 158 pairs per browser: Audio 26, Images 35, Video 32, Documents 14, Ebooks 5, Spreadsheets 6, Data 30, Archives 6, and Fonts 4. The JSON reliability files now contain 161 local rows and 161 production rows per browser: the local `DOCX → PDF` row is PASS, and its production row remains UNVERIFIED until live deployment verification.
+The enabled matrix contains 158 pairs per browser: Audio 26, Images 35, Video 32, Documents 14, Ebooks 5, Spreadsheets 6, Data 30, Archives 6, and Fonts 4. The JSON reliability files now contain 161 local rows and 161 production rows per browser, with `DOCX → PDF` marked PASS for both targets.
 
 ## Current Summary
 
-| Scope                                         | Chromium                           | Firefox                            | WebKit                                             |
-| --------------------------------------------- | ---------------------------------- | ---------------------------------- | -------------------------------------------------- |
-| Phase 13E local pairs (24 per browser)        | 24 PASS, 0 FAIL                    | 24 PASS, 0 FAIL                    | 24 PASS, 0 FAIL                                    |
-| Phase 13E edge/error checks (3 per browser)   | 3 PASS                             | 3 PASS                             | 3 PASS                                             |
-| Phase 13F local pairs (60 per browser)        | 60 PASS, 0 FAIL                    | 60 PASS, 0 FAIL                    | 55 PASS, 5 UNSUPPORTED                             |
-| Phase 13F edge/error checks (12 per browser)  | 12 PASS                            | 12 PASS                            | 12 PASS                                            |
-| Phase 13G local pairs (32 per browser)        | 32 PASS, 0 FAIL                    | 32 PASS, 0 FAIL                    | 6 PASS, 26 UNSUPPORTED                             |
-| Phase 13H local pairs (23 per browser)        | 23 PASS, 0 FAIL                    | 23 PASS, 0 FAIL                    | 1 PASS, 22 UNSUPPORTED                             |
-| All local pairs (161 per browser)             | 158 PASS, 3 DISABLED               | 158 PASS, 3 DISABLED               | 105 PASS, 53 UNSUPPORTED, 3 DISABLED               |
-| All production matrix pairs (161 per browser) | 157 PASS, 3 DISABLED, 1 UNVERIFIED | 157 PASS, 3 DISABLED, 1 UNVERIFIED | 104 PASS, 53 UNSUPPORTED, 3 DISABLED, 1 UNVERIFIED |
-| Phase 15B.2 `DOCX → PDF` (1 per browser)      | PASS                               | PASS                               | PASS                                               |
+| Scope                                         | Chromium             | Firefox              | WebKit                               |
+| --------------------------------------------- | -------------------- | -------------------- | ------------------------------------ |
+| Phase 13E local pairs (24 per browser)        | 24 PASS, 0 FAIL      | 24 PASS, 0 FAIL      | 24 PASS, 0 FAIL                      |
+| Phase 13E edge/error checks (3 per browser)   | 3 PASS               | 3 PASS               | 3 PASS                               |
+| Phase 13F local pairs (60 per browser)        | 60 PASS, 0 FAIL      | 60 PASS, 0 FAIL      | 55 PASS, 5 UNSUPPORTED               |
+| Phase 13F edge/error checks (12 per browser)  | 12 PASS              | 12 PASS              | 12 PASS                              |
+| Phase 13G local pairs (32 per browser)        | 32 PASS, 0 FAIL      | 32 PASS, 0 FAIL      | 6 PASS, 26 UNSUPPORTED               |
+| Phase 13H local pairs (23 per browser)        | 23 PASS, 0 FAIL      | 23 PASS, 0 FAIL      | 1 PASS, 22 UNSUPPORTED               |
+| All local pairs (161 per browser)             | 158 PASS, 3 DISABLED | 158 PASS, 3 DISABLED | 105 PASS, 53 UNSUPPORTED, 3 DISABLED |
+| All production matrix pairs (161 per browser) | 158 PASS, 3 DISABLED | 158 PASS, 3 DISABLED | 105 PASS, 53 UNSUPPORTED, 3 DISABLED |
+| Phase 15B.2 `DOCX → PDF` (1 per browser)      | PASS                 | PASS                 | PASS                                 |
 
-Phase 14B verified the deployed v1.0.1 build on https://prismex.pages.dev (commit 9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c). Production now matches the retained local 13E–13H outcome: Chromium/Firefox 157 PASS + 3 DISABLED; WebKit 104 PASS + 53 UNSUPPORTED + 3 DISABLED. `DOCX → PDF` is a Phase 15B.2 local addition and is not part of the deployed production matrix yet. The four historical production failures (`SVG -> PNG`, `WAV -> MP3`, `WAV -> OGG`, `TAR -> ZIP`) pass in all three browsers with validated downloads. WebKit UNSUPPORTED entries are browser capability limits confirmed by runtime gating, not conversion defects.
+Phase 14B verified the deployed v1.0.1 build on https://prismex.pages.dev (commit 9aecdf21ca6800ddcee38ceec9b7f3c3ea5a141c). Phase 15C deployed v1.0.2 and confirmed the live production matrix: Chromium/Firefox 158 PASS + 3 DISABLED; WebKit 105 PASS + 53 UNSUPPORTED + 3 DISABLED. `DOCX → PDF` is now part of the deployed production matrix and passed the seven-page A4/landscape fixture in all three browsers. The four historical production failures (`SVG -> PNG`, `WAV -> MP3`, `WAV -> OGG`, `TAR -> ZIP`) pass in all three browsers with validated downloads. WebKit UNSUPPORTED entries are browser capability limits confirmed by runtime gating, not conversion defects.
 
 The 3 disabled pairs are not selectable in the UI and are recorded as DISABLED, not FAIL. The 5 WebKit image UNSUPPORTED entries are AVIF inputs: Playwright's WebKit build cannot decode AVIF in this environment, while Chromium and Firefox decode and convert the same file. Phase 13G contributes 26 WebKit video UNSUPPORTED entries: 20 audio-extraction pairs have no audio decoder, and 6 transcode-only pairs have no video encoder. Phase 13H contributes 22 WebKit audio UNSUPPORTED entries because the same Playwright build has no AudioContext/decodeAudioData; WAV → AIFF still passes through the local PCM path. All UNSUPPORTED pairs are hidden or rejected by runtime capability detection rather than being allowed to fail.
 
@@ -297,9 +297,11 @@ Statuses below are retained from the existing matrix data. Browser columns are s
 | Fonts    | TTF → WOFF2 | DISABLED       | DISABLED      | DISABLED     | DISABLED      | DISABLED     | DISABLED    | WOFF2 encoding requires dynamic code generation blocked by production CSP; the pair is not selectable. |
 | Fonts    | TTF → OTF   | DISABLED       | DISABLED      | DISABLED     | DISABLED      | DISABLED     | DISABLED    | Retargeting TrueType outlines to CFF outlines is not implemented; the pair is not selectable.          |
 
-## Phase 15B.2 Local Results (`DOCX → PDF`)
+## Phase 15B.2 / 15C Results (`DOCX → PDF`)
 
 Phase 15B.2 fixed DOCX → PDF page geometry and pagination and enabled the pair. The renderer reads `w:pgSz`/`w:pgMar`, keeps A4/Letter/portrait/landscape dimensions, splits oversized paragraphs and tables at line/row boundaries, starts explicit page breaks on new pages, and rasterizes each planned page before assembling the PDF locally.
+
+Phase 15C re-ran the layout fixture against the deployed v1.0.2 build at `https://prismex.pages.dev`. Chromium, Firefox, and WebKit each returned the same seven pages with identical dimensions (PDF sizes 2,438,186 / 3,207,003 / 2,554,597 bytes).
 
 | Check (per browser)                                   | Chromium                             | Firefox                              | WebKit                               |
 | ----------------------------------------------------- | ------------------------------------ | ------------------------------------ | ------------------------------------ |
