@@ -1,5 +1,7 @@
 # PRISMEX
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-FFC93C.svg)](LICENSE)
+
 **Change format. Keep control.**
 
 PRISMEX is a free, privacy-focused file converter that runs entirely in your browser. Convert documents, images, audio, video and more without uploading your files to a server or creating an account.
@@ -127,6 +129,10 @@ Detailed results are available in the [Conversion Reliability Matrix](docs/CONVE
 ## Developer
 
 Developed by [Chandan Kumar Gupta](https://github.com/cgupta21).
+
+## License
+
+Original PRISMEX source code is licensed under the [MIT License](LICENSE). Third-party dependencies and bundled WASM codecs remain subject to their respective licenses; see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ---
 

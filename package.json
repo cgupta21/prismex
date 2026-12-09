@@ -2,6 +2,7 @@
   "name": "prismex",
   "version": "1.0.2",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "PRISMEX local file converter frontend built with React, TypeScript, and Vite.",
   "scripts": {
