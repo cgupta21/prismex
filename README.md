@@ -2,6 +2,8 @@
 
 PRISMEX is a local-first file converter frontend in the Gravipress tools ecosystem, built with React, TypeScript, and Vite.
 
+- **Live Demo:** https://prismex.pages.dev/
+
 > **Current Status (Phase 15C, v1.0.2):** The conversion engine, batch workflow, offline PWA, and browser reliability matrix are implemented. All processing runs locally in the browser; no files are uploaded to a server. v1.0.2 adds layout-preserving `DOCX → PDF` for 158 enabled conversion pairs per browser. DOCX → PDF output is image-based: text is not selectable or searchable, hyperlinks are not clickable, and pagination can differ from Microsoft Word because of font substitution and floating objects.
 
 ## Features
