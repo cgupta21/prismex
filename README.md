@@ -1,43 +1,133 @@
 # PRISMEX
 
-PRISMEX is a local-first file converter frontend in the Gravipress tools ecosystem, built with React, TypeScript, and Vite.
+**Change format. Keep control.**
 
-- **Live Demo:** https://prismex.pages.dev/
+PRISMEX is a free, privacy-focused file converter that runs entirely in your browser. Convert documents, images, audio, video and more without uploading your files to a server or creating an account.
 
-> **Current Status (Phase 15C, v1.0.2):** The conversion engine, batch workflow, offline PWA, and browser reliability matrix are implemented. All processing runs locally in the browser; no files are uploaded to a server. v1.0.2 adds layout-preserving `DOCX → PDF` for 158 enabled conversion pairs per browser. DOCX → PDF output is image-based: text is not selectable or searchable, hyperlinks are not clickable, and pagination can differ from Microsoft Word because of font substitution and floating objects.
+[Live Website](https://prismex.pages.dev/) · [Latest Release](https://github.com/cgupta21/prismex/releases/latest) · [Gravipress](https://gravipress.pages.dev/)
 
 ## Features
 
-- **Carbon Black Dark Theme & Light Theme**: Preserves the approved Carbon Black dark palette (`#141414` page, `#191919` header/footer, `#202020` workspace, `#181818` upload area, `#FFC93C` accent) and light theme with `localStorage` persistence.
-- **Prismatic Transmutation**: Animated geometric prism SVG reacting to the active queue's input/output formats, with `prefers-reduced-motion` support.
-- **Multi-Category Workspace**: Images, Documents, Spreadsheets, Data, Audio, Video, Archives, Fonts, and Ebooks with local file selection, drag-and-drop, per-file output selection, quality controls, and metadata handling.
-- **Runtime Capability Gating**: The UI probes AVIF decoding, compressed audio decoding, and WebCodecs encoders at startup. Conversions the current browser cannot perform are hidden or rejected with a specific message instead of failing during conversion.
-- **Layout-Preserving DOCX → PDF**: Renders DOCX locally with `docx-preview`, honors `w:pgSz`/`w:pgMar`, paginates long content, keeps headers/footers, and supports mixed portrait/landscape sections. Output pages are rasterized.
-- **Batch Processing & Offline PWA**: Batch ZIP download, individual downloads, cancellation, settings-change invalidation, versioned service-worker caches, and offline conversion from cached application and codec assets.
-- **More Tools Menu**: Links to [Gravipress](https://gravipress.pages.dev/) and marks Prismex as the current application.
+- 158 implemented conversion pairs across nine categories.
+- Completely local browser processing.
+- No registration, subscriptions or external file uploads.
+- DOCX to PDF with layout preservation and automatic pagination.
+- Individual and batch file conversion.
+- Drag-and-drop file selection.
+- Batch ZIP downloads.
+- Runtime browser capability detection.
+- Offline conversion after required assets are cached.
+- Dark and light themes.
+- Responsive interface.
 
-## Commands
+## Supported Formats
+
+| Category     | Formats                                  |
+| ------------ | ---------------------------------------- |
+| Images       | PNG, JPG, WEBP, AVIF, BMP, ICO, GIF, SVG |
+| Documents    | TXT, MD, HTML, PDF, DOCX                 |
+| Spreadsheets | XLSX, CSV, TSV, JSON                     |
+| Data         | JSON, CSV, TSV, XML, YAML, TOML          |
+| Audio        | WAV, MP3, FLAC, OGG, M4A, AAC, AIFF      |
+| Video        | MP4, MOV, WEBM, MKV                      |
+| Archives     | ZIP, TAR, TAR.GZ                         |
+| Fonts        | TTF, OTF, WOFF                           |
+| Ebooks       | EPUB, TXT, MD, HTML                      |
+
+Not every format supports every input/output combination. Availability depends on the conversion engine and browser capabilities.
+
+See the [Format Compatibility Guide](docs/FORMAT-COMPATIBILITY.md) for supported conversion directions and resource limits.
+
+## DOCX to PDF
+
+PRISMEX supports local DOCX to PDF conversion with:
+
+- Automatic pagination.
+- Portrait and landscape pages.
+- Embedded images and logos.
+- Tables, headers and footers.
+- Unicode text where suitable fonts are available.
+- Individual and batch conversion.
+
+Generated PDFs are image-based. Text is not selectable or searchable, hyperlinks are not clickable, and advanced formatting may differ from Microsoft Word.
+
+## Privacy
+
+Files are processed locally on your device using browser-native APIs, WebAssembly and JavaScript conversion engines.
+
+PRISMEX does not require a backend, database or external file-processing service.
+
+## Technology Stack
+
+- React
+- TypeScript
+- Vite
+- WebAssembly
+- WebCodecs
+- Web Audio API
+- Canvas API
+- Service Workers
+- Cloudflare Pages
+
+## Getting Started
+
+Use PRISMEX directly at https://prismex.pages.dev/
+
+### Local Development
+
+Use the Node.js version specified in `.nvmrc`.
 
 ```bash
-npm run dev          # Start Vite dev server
-npm run build        # Typecheck and build production bundle to dist/
-npm run preview      # Preview production build locally
-npm run typecheck    # Run strict TypeScript check (tsc --noEmit)
-npm run lint         # Run ESLint
-npm run format       # Format codebase with Prettier
-npm run format:check # Verify Prettier formatting
-npm run test:run     # Run Vitest unit/component tests
-npm run test:e2e     # Run the Playwright application regression
+git clone https://github.com/cgupta21/prismex.git
+cd prismex
+npm ci
+npm run dev
 ```
 
-Browser reliability suites use dedicated Playwright configs (`playwright.phase13e.config.ts` through `playwright.phase15a.config.ts`) and the local CSP server in `scripts/csp-server.cjs`.
+### Available Commands
+
+```bash
+npm run dev
+npm run build
+npm run preview
+npm run typecheck
+npm run lint
+npm run format:check
+npm run test:run
+npm run test:e2e
+```
+
+## Verification
+
+PRISMEX v1.0.2 has been verified using Chromium, Firefox and WebKit.
+
+- 90 passing unit tests.
+- 36 passing DOCX to PDF browser tests.
+- 3 successful live DOCX to PDF layout tests.
+- Production-equivalent CSP verification.
+- Browser-specific unsupported conversions documented separately.
+
+Detailed results are available in the [Conversion Reliability Matrix](docs/CONVERSION-RELIABILITY-MATRIX.md).
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Conversion Engine](docs/CONVERSION-ENGINE.md)
-- [Development History](docs/DEVELOPMENT-HISTORY.md)
-- [Conversion Reliability Matrix](docs/CONVERSION-RELIABILITY-MATRIX.md)
 - [Format Compatibility](docs/FORMAT-COMPATIBILITY.md)
+- [Reliability Matrix](docs/CONVERSION-RELIABILITY-MATRIX.md)
 - [Security Threat Model](docs/SECURITY-THREAT-MODEL.md)
+- [Development History](docs/DEVELOPMENT-HISTORY.md)
+- [Changelog](CHANGELOG.md)
 - [Third-Party Notices](THIRD-PARTY-NOTICES.md)
+
+## Related Project
+
+[GRAVIPRESS](https://gravipress.pages.dev/) — Free, privacy-focused file compression.
+
+## Developer
+
+Developed by [Chandan Kumar Gupta](https://github.com/cgupta21).
+
+---
+
+**PRISMEX — Change format. Keep control.**
